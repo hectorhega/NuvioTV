@@ -153,3 +153,6 @@ grant execute on function public.nova_claim_device(text, text) to authenticated;
 grant execute on function public.nova_set_suspension(uuid, int) to authenticated;
 grant execute on function public.nova_rename_device(uuid, text) to authenticated;
 grant execute on function public.nova_unlink_device(uuid) to authenticated;
+
+-- Permiso para que tu cuenta pueda leer la lista de teles (la seguridad la pone la politica de arriba)
+grant select on public.nova_devices to authenticated;

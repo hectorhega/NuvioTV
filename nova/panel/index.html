@@ -40,6 +40,13 @@
   .err { color:#fca5a5; } .good { color:#86efac; }
   .empty { color:var(--muted); text-align:center; padding:20px 0; }
   .hidden { display:none; }
+  .top { display:flex; align-items:flex-start; gap:12px; margin-bottom:16px; }
+  .top > div { flex:1; }
+  h1 { font-size:22px; margin:0; font-weight:600; }
+  .addbtn { background:var(--red); color:#fff; white-space:nowrap; }
+  .full { width:100%; margin-top:8px; }
+  .empty-cta { text-align:center; padding:28px 10px; }
+  .empty-cta p { color:var(--muted); margin:0 0 16px; }
 </style>
 </head>
 <body>
@@ -64,17 +71,26 @@
 
   <!-- Panel -->
   <section id="app" class="hidden">
-    <div class="card">
-      <h2>Enlazar televisión</h2>
+    <div class="top">
+      <div>
+        <h1>Mis televisiones</h1>
+        <div id="summary" class="meta"></div>
+      </div>
+      <button id="addBtn" class="addbtn">+ Enlazar televisión</button>
+    </div>
+
+    <div id="linkCard" class="card hidden">
+      <h2>Enlazar nueva televisión</h2>
       <label for="code">Código que aparece en la tele</label>
       <input id="code" class="code" maxlength="6" placeholder="ABC123" autocomplete="off">
       <label for="devName">Nombre (por ejemplo, Tele de Juan)</label>
       <input id="devName" placeholder="Tele de...">
       <button id="claimBtn" class="primary">Enlazar</button>
+      <button id="cancelBtn" class="ghost full">Cancelar</button>
       <div id="claimMsg" class="msg"></div>
     </div>
 
-    <div id="devices"></div>
+    <div id="devices"><div class="card empty">Cargando…</div></div>
   </section>
 </main>
 
@@ -92,6 +108,15 @@
   const urlCode = new URLSearchParams(location.search).get("code");
   if (urlCode) $("code").value = urlCode.toUpperCase();
 
+  function openLink(open) {
+    $("linkCard").classList.toggle("hidden", !open);
+    $("addBtn").classList.toggle("hidden", open);
+    $("claimMsg").textContent = "";
+    if (open) setTimeout(() => ($("code").value ? $("devName") : $("code")).focus(), 50);
+  }
+  $("addBtn").onclick = () => openLink(true);
+  $("cancelBtn").onclick = () => openLink(false);
+
   function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
   async function show() {
@@ -99,7 +124,7 @@
     $("login").classList.toggle("hidden", !!session);
     $("app").classList.toggle("hidden", !session);
     $("logout").classList.toggle("hidden", !session);
-    if (session) loadDevices();
+    if (session) { loadDevices(); if (urlCode) openLink(true); }
   }
 
   $("loginBtn").onclick = async () => {
@@ -115,10 +140,11 @@
     msg.className = "msg"; msg.textContent = "Enlazando…";
     const { error } = await sb.rpc("nova_claim_device", { p_code: $("code").value.trim().toUpperCase(), p_name: $("devName").value.trim() });
     if (error) { msg.className = "msg err"; msg.textContent = error.message; return; }
-    msg.className = "msg good"; msg.textContent = "Listo, la tele se activa en unos segundos.";
     $("code").value = ""; $("devName").value = "";
     history.replaceState(null, "", location.pathname);
-    loadDevices();
+    openLink(false);
+    await loadDevices();
+    $("summary").textContent = "Listo, la tele se activa en unos segundos.";
   };
 
   async function loadDevices() {
@@ -127,9 +153,17 @@
       .order("linked_at", { ascending: true });
     const box = $("devices");
     if (error) { box.innerHTML = `<div class="card err">${esc(error.message)}</div>`; return; }
-    if (!data.length) { box.innerHTML = `<div class="card empty">Aún no hay televisiones enlazadas.</div>`; return; }
-
     const now = Date.now();
+    const off = data.filter(d => d.suspended_until && new Date(d.suspended_until).getTime() > now).length;
+    $("summary").textContent = data.length
+      ? `${data.length} enlazada${data.length > 1 ? "s" : ""} · ${data.length - off} activa${data.length - off === 1 ? "" : "s"} · ${off} suspendida${off === 1 ? "" : "s"}`
+      : "";
+    if (!data.length) {
+      box.innerHTML = `<div class="card empty-cta"><p>Aún no tienes televisiones enlazadas.<br>Instala Nova TV Premium en la tele y aparecerá un código.</p><button class="primary" id="emptyAdd">+ Enlazar mi primera televisión</button></div>`;
+      $("emptyAdd").onclick = () => openLink(true);
+      return;
+    }
+
     box.innerHTML = data.map(d => {
       const until = d.suspended_until ? new Date(d.suspended_until) : null;
       const off = until && until.getTime() > now;
