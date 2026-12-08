@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="StreamsScreen" extends="Group">
+    <interface>
+        <field id="info" type="assocarray" onChange="onInfo" />
+        <field id="streams" type="array" onChange="onStreams" />
+        <field id="loading" type="boolean" onChange="updateStatus" />
+        <field id="note" type="string" onChange="updateStatus" />
+        <field id="resume" type="string" />
+        <field id="fromStart" type="boolean" onChange="buildChips" />
+        <field id="accent" type="string" value="0x107C10FF" onChange="paintChips" />
+        <field id="event" type="assocarray" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/components/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Ink.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/StreamsScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Rectangle width="1920" height="1080" color="0x000000FF" />
+        <Poster id="bg" width="1920" height="1080" loadWidth="1280" loadHeight="720" loadDisplayMode="scaleToZoom" opacity="0.38" />
+        <Poster width="1500" height="1080" uri="pkg:/images/grad_left.png" loadDisplayMode="scaleToFill" />
+        <Rectangle width="1920" height="1080" color="0x00000080" />
+        <!-- Paneles independientes y translúcidos: información a la izquierda y fuentes a la derecha. -->
+        <Rectangle translation="[70,110]" width="570" height="900" color="0x10101855" />
+        <Rectangle translation="[660,110]" width="1180" height="900" color="0x10101855" />
+        <Poster id="logo" translation="[110,140]" width="500" height="130" loadDisplayMode="scaleToFit" />
+        <Label id="title" translation="[110,140]" width="500" height="140" wrap="true" maxLines="3" vertAlign="bottom" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="code" translation="[110,290]" width="500" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="epTitle" translation="[110,330]" width="500" height="70" wrap="true" maxLines="2" font="font:MediumSystemFont" color="0xC9C9D4FF" />
+        <Label translation="[100,420]" width="510" height="42" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" text="ADDONS" />
+        <Label id="hint" translation="[100,950]" width="510" wrap="true" maxLines="3" font="font:SmallestSystemFont" color="0x8E8E9CFF" />
+        <Group id="resumeRow" translation="[700,52]" />
+        <Group id="chipClip" translation="[700,140]">
+            <Group id="chips" />
+            <Timer id="addonBlink" repeat="true" duration="0.55" />
+        </Group>
+        <MarkupGrid id="grid" translation="[700,236]" itemComponentName="StreamCard" numColumns="1" numRows="6" itemSize="[1110,118]" itemSpacing="[0,8]" vertFocusAnimationStyle="floatingFocus" drawFocusFeedback="true" drawFocusFeedbackOnTop="false" focusBitmapUri="pkg:/images/c/stream_focus.png" focusBitmapBlendColor="0xFFFFFF2E" />
+        <Label id="status" translation="[700,460]" width="1110" horizAlign="center" wrap="true" maxLines="4" font="font:MediumSystemFont" color="0x9A9AAAFF" />
+        <Label id="footer" translation="[110,1000]" width="540" font="font:SmallestSystemFont" color="0x8E8E9CFF" />
+    </children>
+</component>

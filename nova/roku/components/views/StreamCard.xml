@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="StreamCard" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContent" />
+        <field id="itemHasFocus" type="boolean" onChange="onFocus" />
+        <field id="gridHasFocus" type="boolean" onChange="onFocus" />
+        <field id="width" type="float" />
+        <field id="height" type="float" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/components/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/StreamCard.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Poster id="bg" width="1110" height="118" uri="pkg:/images/card.9.png" blendColor="0xFFFFFF14" />
+        <Label id="name" translation="[28,14]" width="660" wrap="true" maxLines="1" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="desc" translation="[28,50]" width="660" wrap="true" maxLines="2" lineSpacing="2" font="font:SmallestSystemFont" color="0xE8E8F0FF" />
+        <Poster id="addonLogo" width="40" height="40" loadWidth="80" loadHeight="80" loadDisplayMode="scaleToFit" />
+        <Label id="addonName" height="40" vertAlign="center" font="font:SmallestSystemFont" color="0xD8D8E2FF" />
+        <Group id="badges" />
+    </children>
+</component>

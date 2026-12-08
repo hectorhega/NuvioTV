@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="NavRail" extends="Group">
+    <interface>
+        <field id="mood" type="string" value="normal" onChange="paint" />
+        <field id="active" type="string" value="home" onChange="paint" />
+        <field id="profileName" type="string" onChange="paint" />
+        <field id="profileColor" type="string" onChange="paint" />
+        <field id="profileAvatar" type="string" onChange="paint" />
+        <field id="accent" type="string" value="0x107C10FF" onChange="paint" />
+        <field id="chosen" type="string" alwaysNotify="true" />
+        <field id="leave" type="boolean" alwaysNotify="true" />
+        <field id="discover" type="boolean" value="false" onChange="onDiscover" />
+        <field id="modern" type="boolean" value="false" onChange="paint" />
+        <field id="blur" type="boolean" value="false" onChange="paint" />
+        <field id="collapsed" type="boolean" value="false" onChange="paint" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Mask.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/components/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/NavRail.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Poster id="panel" visible="false" width="700" height="1080" uri="pkg:/images/rail_bg.png" loadDisplayMode="scaleToFill" />
+        <Poster id="glass" visible="false" translation="[12,24]" width="440" height="1032" uri="pkg:/images/panel.9.png" blendColor="0x0A140AB0" />
+        <Poster id="float" visible="false" translation="[20,28]" width="470" height="1024" uri="pkg:/images/panel.9.png" />
+        <Group id="pill" visible="false" translation="[40,40]">
+            <Poster id="pillBg" height="64" uri="pkg:/images/pill.9.png" />
+            <Poster id="pillIcon" translation="[16,16]" width="32" height="32" />
+            <Label id="pillText" translation="[62,0]" height="64" vertAlign="center" font="font:SmallBoldSystemFont" color="0xF2F2F7FF" />
+        </Group>
+        <Timer id="pillTimer" duration="3" repeat="false" />
+        <Timer id="liveTimer" duration="0.7" repeat="true" control="start" />
+        <Timer id="starTimer" duration="0.15" repeat="true" control="start" />
+        <Timer id="tween" duration="0.033" repeat="true" />
+        <Timer id="clockTimer" duration="15" repeat="true" control="start" />
+        <Poster id="slider" visible="false" translation="[24,287]" width="406" height="82" uri="pkg:/images/pill.9.png" blendColor="0x107C10FF" />
+        <Poster id="neonGlow" visible="false" width="56" height="96" uri="pkg:/images/neon_glow_w.png" blendColor="0x52B043FF" />
+        <Group id="neon" visible="false">
+            <Rectangle id="seg0" translation="[0,0]" width="6" height="13" color="0x107C10FF" />
+            <Rectangle id="seg1" translation="[0,13]" width="6" height="13" color="0x52B043FF" />
+            <Rectangle id="seg2" translation="[0,26]" width="6" height="13" color="0x7ED957FF" />
+            <Rectangle id="seg3" translation="[0,39]" width="6" height="13" color="0x9BF00BFF" />
+        </Group>
+        <Group id="entries" />
+        <Group id="header" visible="false">
+            <Label id="clock" width="400" height="52" vertAlign="center" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+            <Label id="greet" width="400" height="30" vertAlign="center" font="font:SmallSystemFont" color="0xA9C4A9FF" />
+        </Group>
+        <Animation id="breathe" duration="2.6" repeat="true" easeFunction="inOutQuad">
+            <FloatFieldInterpolator fieldToInterp="neonGlow.opacity" key="[0.0, 0.5, 1.0]" keyValue="[0.5, 1.0, 0.5]" />
+        </Animation>
+    </children>
+</component>

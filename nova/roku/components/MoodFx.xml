@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MoodFx" extends="Group">
+    <interface>
+        <field id="mood" type="string" value="normal" onChange="onMood" />
+        <field id="layer" type="string" value="all" />
+        <field id="density" type="float" value="1.0" />
+        <field id="active" type="boolean" value="false" onChange="onActive" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/MoodTheme.brs" />
+    <script type="text/brightscript" uri="pkg:/components/MoodFx.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Group id="holder" />
+        <Timer id="tick" duration="0.06" repeat="true" />
+    </children>
+</component>

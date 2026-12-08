@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="AlexKeyboard" extends="Group">
+  <interface>
+    <field id="title" type="string" onChange="OnKbTitle" />
+    <field id="message" type="string" onChange="OnKbMessage" />
+    <field id="text" type="string" value="" alwaysNotify="true" onChange="OnKbText" />
+    <field id="buttons" type="array" onChange="OnKbButtons" />
+    <field id="buttonSelected" type="integer" alwaysNotify="true" />
+    <field id="close" type="boolean" alwaysNotify="true" onChange="OnKbClose" />
+    <field id="wasClosed" type="boolean" alwaysNotify="true" />
+    <field id="returnFocus" type="node" />
+    <field id="autoCap" type="boolean" value="false" onChange="OnKbAutoCap" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/source/theme.brs" />
+  <script type="text/brightscript" uri="pkg:/source/predict.brs" />
+  <script type="text/brightscript" uri="pkg:/components/AlexKeyboard.brs" />
+  <children>
+    <Rectangle id="kbShade" width="1920" height="1080" color="0x000000E0" />
+    <Rectangle id="kbPanel" translation="[260,70]" width="1400" height="940" color="0x15161EFF" />
+    <Label id="kbTitle" translation="[300,92]" width="1320" height="50" color="0xFFFFFFFF" ellipsisText="...">
+      <Font role="font" uri="font:BoldSystemFontFile" size="34" />
+    </Label>
+    <Label id="kbMessage" translation="[300,142]" width="1320" height="36" color="0xB9C0CEFF" ellipsisText="...">
+      <Font role="font" uri="font:SystemFontFile" size="22" />
+    </Label>
+    <Rectangle id="kbBox" translation="[300,190]" width="1320" height="90" color="0x1A221AFF" />
+    <Group id="kbClip" translation="[320,190]" clippingRect="[0,0,1280,90]">
+      <Label id="kbText" translation="[0,0]" height="90" vertAlign="center" color="0xFFFFFFFF">
+        <Font role="font" uri="font:SystemFontFile" size="38" />
+      </Label>
+      <Label id="kbMeasure" translation="[0,0]" height="90" vertAlign="center" opacity="0">
+        <Font role="font" uri="font:SystemFontFile" size="38" />
+      </Label>
+      <Rectangle id="kbCursor" translation="[0,17]" width="5" height="56" color="0x2F8BFFFF" />
+    </Group>
+    <Rectangle id="kbRing" translation="[0,0]" width="122" height="96" color="0xFFFFFFFF" visible="false" />
+    <Group id="kbKeys" translation="[0,0]" />
+    <Timer id="kbBlink" duration="0.5" repeat="true" />
+    <Timer id="kbHoldDelay" duration="0.28" repeat="false" />
+    <Timer id="kbRepeat" duration="0.07" repeat="true" />
+  </children>
+</component>

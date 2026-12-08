@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MoreScreen" extends="Group">
+    <interface>
+        <field id="title" type="string" onChange="onTitle" />
+        <field id="info" type="string" onChange="onInfo" />
+        <field id="shape" type="string" onChange="onShape" />
+        <field id="content" type="node" onChange="onContent" />
+        <field id="accent" type="string" onChange="applyAccent" />
+        <field id="loading" type="boolean" onChange="onLoading" />
+        <field id="active" type="boolean" onChange="onActive" />
+        <field id="addItems" type="array" alwaysNotify="true" onChange="onAddItems" />
+        <field id="event" type="assocarray" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/components/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/MoreScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Rectangle id="bg" width="1920" height="1080" color="0x000000FF" />
+        <Rectangle id="mark" translation="[80,62]" width="8" height="56" color="0x107C10FF" />
+        <Label id="title" translation="[112,54]" width="1100" height="72" vertAlign="center" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="info" translation="[1220,54]" width="600" height="72" horizAlign="right" vertAlign="center" font="font:SmallSystemFont" color="0xA9A9B8FF" />
+        <MarkupGrid id="grid" translation="[32,125]" itemComponentName="PosterItem" numColumns="6" numRows="2" itemSize="[300,396]" itemSpacing="[10,52]" vertFocusAnimationStyle="floatingFocus" drawFocusFeedback="false" focusBitmapBlendColor="0xFFFFFFFF" />
+        <Label id="loadText" visible="false" translation="[0,1036]" width="1920" height="36" horizAlign="center" vertAlign="center" font="font:SmallestSystemFont" color="0xA9A9B8FF" text="Cargando más..." />
+        <!-- Oscurece la cuadrícula para dar contraste; el póster destacado se dibuja encima. -->
+        <Rectangle id="spotlightDim" visible="false" translation="[0,110]" width="1920" height="900" color="0x000000FF" opacity="0.0" />
+        <!-- Destacado centrado y en primer plano, por encima del oscurecimiento y de todas las portadas. -->
+        <Poster id="spotlight" visible="false" width="555" height="851" loadDisplayMode="scaleToZoom" />
+        <Label id="spotlightTitle" visible="false" width="1100" height="82" horizAlign="center" vertAlign="center" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Timer id="spotlightTimer" duration="3.0" repeat="false" />
+        <Animation id="spotlightAnimation" duration="0.82" easeFunction="outCubic" repeat="false">
+            <Vector2DFieldInterpolator fieldToInterp="spotlight.scale" key="[0.0, 1.0]" keyValue="[0.88, 0.88, 1.0, 1.0]" />
+            <FloatFieldInterpolator fieldToInterp="spotlight.opacity" key="[0.0, 1.0]" keyValue="[0.0, 1.0]" />
+            <FloatFieldInterpolator fieldToInterp="spotlightTitle.opacity" key="[0.0, 1.0]" keyValue="[0.0, 1.0]" />
+            <FloatFieldInterpolator fieldToInterp="spotlightDim.opacity" key="[0.0, 1.0]" keyValue="[0.0, 0.72]" />
+        </Animation>
+        <Timer id="guardTimer" duration="0.8" repeat="false" />
+    </children>
+</component>

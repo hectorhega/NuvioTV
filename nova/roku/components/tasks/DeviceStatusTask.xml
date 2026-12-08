@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="DeviceStatusTask" extends="Task">
+    <interface>
+        <field id="deviceId" type="string" />
+        <field id="model" type="string" />
+        <field id="result" type="assocarray" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/NovaConfig.brs" />
+    <script type="text/brightscript" uri="pkg:/components/tasks/DeviceStatusTask.brs" />
+</component>

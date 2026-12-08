@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="SettingsScreen" extends="Group">
+    <interface>
+        <field id="model" type="assocarray" onChange="render" />
+        <field id="accent" type="string" value="0x107C10FF" onChange="paint" />
+        <field id="event" type="assocarray" alwaysNotify="true" />
+        <field id="back" type="boolean" alwaysNotify="true" />
+        <field id="leave" type="boolean" alwaysNotify="true" />
+        <field id="reset" type="boolean" alwaysNotify="true" onChange="onReset" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/components/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Ink.brs" />
+    <script type="text/brightscript" uri="pkg:/source/theme.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/SettingsScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Rectangle width="1920" height="1080" color="0x000000FF" />
+        <Group translation="[145,48]">
+            <Poster id="panelBg" width="1710" height="984" uri="pkg:/images/panel.9.png" blendColor="0x0A120AFF" />
+            <Poster id="panelRing" width="1710" height="984" uri="pkg:/images/panel_ring.9.png" blendColor="0x1E2A1EFF" />
+        </Group>
+        <Group id="nav" translation="[185,88]" />
+        <Poster id="navUp" visible="false" translation="[385,52]" width="40" height="40" uri="pkg:/images/chev_up.png" blendColor="0x52B043FF" />
+        <Poster id="navDown" visible="false" translation="[385,988]" width="40" height="40" uri="pkg:/images/chev_down.png" blendColor="0x52B043FF" />
+        <Label id="sectionTitle" translation="[653,82]" width="1160" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="sectionSubtitle" translation="[653,150]" width="1160" font="font:SmallSystemFont" color="0xC9D6C9FF" />
+        <Group translation="[653,221]">
+            <Poster id="sheetBg" width="1160" height="769" uri="pkg:/images/sheet.9.png" blendColor="0x0A100AFF" />
+            <Poster id="sheetRing" width="1160" height="769" uri="pkg:/images/sheet_ring.9.png" blendColor="0x1E2A1EFF" />
+        </Group>
+        <Group id="rows" translation="[677,245]" />
+        <Poster id="moreUp" visible="false" translation="[1213,222]" width="40" height="40" uri="pkg:/images/chev_up.png" blendColor="0x52B043FF" />
+        <Poster id="moreDown" visible="false" translation="[1213,950]" width="40" height="40" uri="pkg:/images/chev_down.png" blendColor="0x52B043FF" />
+    </children>
+</component>

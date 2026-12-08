@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="FxLayer" extends="Group">
+    <interface>
+        <field id="mode" type="string" value="normal" onChange="onMode" />
+        <field id="cmd" type="assocarray" alwaysNotify="true" onChange="onCmd" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/views/FxLayer.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Group id="burst" />
+        <Timer id="tick" duration="0.04" repeat="true" />
+    </children>
+</component>

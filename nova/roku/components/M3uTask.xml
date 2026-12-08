@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="M3uTask" extends="Task">
+  <interface>
+    <field id="url" type="string" />
+    <field id="channels" type="array" alwaysNotify="true" />
+    <field id="error" type="string" alwaysNotify="true" />
+    <field id="status" type="string" alwaysNotify="true" />
+    <field id="userAgent" type="string" />
+    <field id="skipped" type="integer" value="0" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/M3uTask.brs" />
+</component>

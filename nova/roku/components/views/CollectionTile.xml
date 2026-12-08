@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="CollectionTile" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContent" />
+        <field id="width" type="float" onChange="onSize" />
+        <field id="height" type="float" onChange="onSize" />
+        <field id="itemHasFocus" type="boolean" onChange="onFocus" />
+        <field id="gridHasFocus" type="boolean" onChange="onFocus" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/views/CollectionTile.brs" />
+    <children>
+        <Poster id="frame" width="270" height="380" uri="pkg:/images/card.9.png" blendColor="0x151B15FF" />
+        <Label id="name" translation="[14,14]" width="242" height="352" wrap="true" maxLines="6" horizAlign="center" vertAlign="center" font="font:SmallSystemFont" color="0xC9C9D6FF" />
+        <Poster id="art" width="270" height="380" loadWidth="270" loadHeight="380" loadDisplayMode="scaleToZoom" />
+        <Rectangle id="strip" visible="false" translation="[0,310]" width="270" height="70" color="0x000000C8" />
+        <Label id="strip_name" visible="false" translation="[12,314]" width="246" height="62" wrap="true" maxLines="2" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        <Poster id="ring" visible="false" width="270" height="380" uri="pkg:/images/iring.9.png" />
+    </children>
+</component>

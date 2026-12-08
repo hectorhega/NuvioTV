@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MoodRankItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContent" />
+        <field id="width" type="float" />
+        <field id="height" type="float" />
+        <field id="itemHasFocus" type="boolean" onChange="onFocusState" />
+        <field id="focusPercent" type="float" onChange="onFocusState" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Mask.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/MoodRankItem.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Group id="body">
+            <Poster id="num" translation="[0,26]" width="150" height="265" loadDisplayMode="scaleToFit" />
+            <Group id="card" translation="[104,0]">
+                <Poster id="frame" width="190" height="285" uri="pkg:/images/card.9.png" blendColor="0x151B15FF" />
+                <MaskGroup id="mask" maskUri="pkg:/images/mask_poster.png" maskSize="[190,285]">
+                    <Poster id="art" width="190" height="285" loadWidth="190" loadHeight="285" loadDisplayMode="scaleToZoom" />
+                </MaskGroup>
+                <Group id="capsHolder" />
+                <Poster id="ring" visible="false" width="190" height="285" uri="pkg:/images/iring.9.png" blendColor="0xFFFFFFFF" />
+            </Group>
+            <Label id="name" translation="[104,292]" width="190" height="40" horizAlign="center" vertAlign="center" font="font:SmallestSystemFont" color="0xF2F2F7FF" maxLines="1" />
+        </Group>
+    </children>
+</component>

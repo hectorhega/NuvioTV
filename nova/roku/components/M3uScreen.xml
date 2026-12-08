@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="M3uScreen" extends="Group">
+  <interface>
+    <field id="selectedChannel" type="assocarray" alwaysNotify="true" />
+    <field id="queue" type="array" />
+    <field id="queueIndex" type="integer" value="0" />
+    <field id="queueUa" type="string" />
+    <field id="queueTitle" type="string" />
+    <function name="ReloadFavorites" />
+    <function name="HandleKey" />
+    <function name="ApplyTheme" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/source/theme.brs" />
+  <script type="text/brightscript" uri="pkg:/components/M3uScreen.brs" />
+  <children>
+    <AnimBg id="m3uBg" translation="[0,0]" uri="pkg:/images/bg_live_dark.jpg" bgWidth="1620" bgHeight="1080" pauseId="player" />
+    <Rectangle id="m3uShade" width="1620" height="1080" color="0x00000018" />
+    <Poster id="m3uLiveIcon" translation="[596,28]" width="62" height="62" uri="pkg:/images/ic_tv.png" loadDisplayMode="scaleToFit" />
+    <Timer id="m3uIconBlink" duration="0.7" repeat="true" />
+    <Label id="m3uLiveHeader" translation="[670,22]" width="520" height="78" horizAlign="left" vertAlign="center" color="0xFFFFFFFF" text="TV EN VIVO">
+      <Font role="font" uri="font:BoldSystemFontFile" size="52" />
+    </Label>
+    <Label id="m3uTitle" translation="[60,54]" width="1450" height="64" visible="false" color="0xFFFFFFFF">
+      <Font role="font" uri="font:BoldSystemFontFile" size="42" />
+    </Label>
+    <Label id="m3uHint" translation="[60,122]" width="1450" height="52" visible="false" color="0xB9C4D8FF">
+      <Font role="font" uri="font:SystemFontFile" size="22" />
+    </Label>
+    <Group id="m3uRows" translation="[60,190]" />
+    <Label id="m3uHintBottom" translation="[60,984]" width="1450" height="34" vertAlign="center" color="0xB9C4D8FF">
+      <Font role="font" uri="font:SystemFontFile" size="22" />
+    </Label>
+    <Rectangle id="m3uHintLine" translation="[60,1024]" width="1450" height="3" color="0xFFFFFFFF" />
+    <Group id="srvForm" visible="false">
+      <Rectangle id="srvShade2" width="1620" height="1080" color="0x000000D0" />
+      <Rectangle id="srvPanel" translation="[170,130]" width="1280" height="800" color="0x15161EFF" />
+      <Label id="srvTitle" translation="[210,160]" width="1200" height="60" color="0xFFFFFFFF" text="AGREGAR SERVIDOR"><Font role="font" uri="font:BoldSystemFontFile" size="38" /></Label>
+      <Label id="srvInfo" translation="[210,224]" width="1200" height="70" wrap="true" color="0xB9C0CEFF" text="Escribe los datos de tu servidor IPTV. Con ellos se arma la lista M3U automaticamente."><Font role="font" uri="font:SystemFontFile" size="22" /></Label>
+      <Rectangle id="srvBg0" translation="[210,320]" width="1200" height="96" color="0x1A221AFF" />
+      <Label id="srvCap0" translation="[240,320]" width="260" height="96" vertAlign="center" color="0xFFFFFFFF" text="Servidor"><Font role="font" uri="font:BoldSystemFontFile" size="30" /></Label>
+      <Label id="srvVal0" translation="[520,320]" width="860" height="96" vertAlign="center" ellipsisText="..." color="0xFFFFFFFF" text=""><Font role="font" uri="font:SystemFontFile" size="30" /></Label>
+      <Rectangle id="srvBg1" translation="[210,436]" width="1200" height="96" color="0x1A221AFF" />
+      <Label id="srvCap1" translation="[240,436]" width="260" height="96" vertAlign="center" color="0xFFFFFFFF" text="Usuario"><Font role="font" uri="font:BoldSystemFontFile" size="30" /></Label>
+      <Label id="srvVal1" translation="[520,436]" width="860" height="96" vertAlign="center" ellipsisText="..." color="0xFFFFFFFF" text=""><Font role="font" uri="font:SystemFontFile" size="30" /></Label>
+      <Rectangle id="srvBg2" translation="[210,552]" width="1200" height="96" color="0x1A221AFF" />
+      <Label id="srvCap2" translation="[240,552]" width="260" height="96" vertAlign="center" color="0xFFFFFFFF" text="Clave"><Font role="font" uri="font:BoldSystemFontFile" size="30" /></Label>
+      <Label id="srvVal2" translation="[520,552]" width="860" height="96" vertAlign="center" ellipsisText="..." color="0xFFFFFFFF" text=""><Font role="font" uri="font:SystemFontFile" size="30" /></Label>
+      <Rectangle id="srvBg3" translation="[210,700]" width="1200" height="96" color="0x1A221AFF" />
+      <Label id="srvBtn" translation="[210,700]" width="1200" height="96" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" text="AGREGAR Y PROBAR SERVIDOR"><Font role="font" uri="font:BoldSystemFontFile" size="32" /></Label>
+      <Label id="srvHint" translation="[210,830]" width="1200" height="40" color="0xB9C0CEFF" text="Arriba/Abajo elegir   ·   OK editar   ·   Atrás cancelar"><Font role="font" uri="font:SystemFontFile" size="22" /></Label>
+    </Group>
+    <Timer id="m3uWatchdog" duration="1200" repeat="false" />
+  </children>
+</component>

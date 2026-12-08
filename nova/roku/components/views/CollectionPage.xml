@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="CollectionPage" extends="Group">
+    <interface>
+        <field id="info" type="assocarray" onChange="onInfo" />
+        <field id="pets" type="array" onChange="onPets" />
+        <field id="medals" type="array" onChange="onMedals" />
+        <field id="petOn" type="boolean" value="true" onChange="onPets" />
+        <field id="cw" type="node" onChange="onCw" />
+        <field id="movies" type="array" onChange="onMovies" />
+        <field id="series" type="array" onChange="onSeries" />
+        <field id="reset" type="boolean" alwaysNotify="true" onChange="onReset" />
+        <field id="refocus" type="boolean" alwaysNotify="true" onChange="onRefocus" />
+        <field id="action" type="assocarray" alwaysNotify="true" />
+        <field id="cwItem" type="node" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/components/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/CollectionPage.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <!-- Cabecera: medalla + rango -->
+        <Group id="header" translation="[160,40]">
+            <Poster id="medalGlow" translation="[-16,-16]" width="160" height="160" uri="pkg:/images/c/d160.png" opacity="0.4" />
+            <Poster id="medalImg" width="128" height="128" uri="pkg:/images/medals/m1.png" />
+            <Label id="rankCap" translation="[170,0]" width="700" height="28" font="font:SmallestSystemFont" color="0xA9A9C4FF" text="RANGO" />
+            <Label id="rankName" translation="[170,26]" width="700" height="58" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+            <Label id="stats" translation="[170,88]" width="900" height="30" font="font:SmallSystemFont" color="0xC9C9D6FF" />
+            <Rectangle id="barTrack" translation="[170,128]" width="760" height="12" color="0x2A2A36FF" />
+            <Rectangle id="barFill" translation="[170,128]" width="0" height="12" color="0xF2C94CFF" />
+            <Label id="nextLabel" translation="[170,146]" width="900" height="28" font="font:SmallestSystemFont" color="0xA9A9C4FF" />
+        </Group>
+        <Animation id="medalPulse" duration="2.4" repeat="true" easeFunction="inOutSine" control="start">
+            <FloatFieldInterpolator fieldToInterp="medalGlow.opacity" key="[0.0,0.5,1.0]" keyValue="[0.2,0.7,0.2]" />
+        </Animation>
+
+        <!-- Menu de mascotas: interruptor + siluetas -->
+        <Group id="petsPanel" translation="[160,235]">
+            <Poster id="petsBg" width="620" height="460" uri="pkg:/images/panel.9.png" blendColor="0x1B1B26E0" />
+            <Label id="petsTitle" translation="[28,14]" width="560" height="44" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" text="Mascotas" />
+            <Group id="tgRow" translation="[20,60]">
+                <Poster id="tgBg" width="580" height="40" uri="pkg:/images/pill40.9.png" visible="false" />
+                <Label id="tgName" translation="[20,0]" width="360" height="40" vertAlign="center" font="font:SmallBoldSystemFont" color="0xEDEDF4FF" />
+                <Label id="tgSt" translation="[390,0]" width="170" height="40" vertAlign="center" horizAlign="right" font="font:SmallestSystemFont" color="0xB9B9CCFF" />
+            </Group>
+            <Group id="petGrid" translation="[28,110]" />
+            <Label id="mission" translation="[28,424]" width="570" height="30" font="font:SmallestSystemFont" color="0xC9C9D6FF" />
+        </Group>
+
+        <!-- Medallas: 2 filas (4 + 3), al lado del panel de mascotas -->
+        <Group id="medalsPanel" translation="[800,235]">
+            <Poster id="medalsBg" width="540" height="460" uri="pkg:/images/panel.9.png" blendColor="0x1B1B26E0" />
+            <Label id="medalsTitle" translation="[28,14]" width="480" height="44" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" text="Medallas" />
+            <Group id="medalGrid" translation="[14,66]" />
+            <Label id="medalHint" translation="[28,424]" width="490" height="30" font="font:SmallestSystemFont" color="0xC9C9D6FF" />
+        </Group>
+
+        <!-- Seguir viendo: 2 ventanas verticales; el resto va debajo y se recorre en carrusel -->
+        <Label id="cwTitle" translation="[1360,238]" width="400" height="44" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" text="Seguir viendo" />
+        <Label id="cwEmpty" visible="false" translation="[1360,296]" width="500" height="160" wrap="true" font="font:SmallSystemFont" color="0x9A9AAAFF" text="Todavía no tienes nada en curso. Empieza una película o serie y aparecerá aquí." />
+        <Group id="cwWin" translation="[1360,290]">
+            <PosterItem id="cwCard0" translation="[0,0]" width="352" height="198" />
+            <PosterItem id="cwCard1" translation="[0,212]" width="352" height="198" />
+        </Group>
+        <Group id="cwNav" translation="[1730,290]" visible="false">
+            <Poster id="cwChevUp" translation="[45,70]" width="40" height="40" uri="pkg:/images/chev_up.png" />
+            <Label id="cwCount" translation="[0,176]" width="130" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xE6E6F2FF" />
+            <Poster id="cwChevDown" translation="[45,300]" width="40" height="40" uri="pkg:/images/chev_down.png" />
+        </Group>
+
+        <!-- Series guardadas (derecha) -->
+        <Group id="seriesBox" translation="[1030,710]">
+            <Poster id="seriesBg" width="830" height="305" uri="pkg:/images/panel.9.png" blendColor="0x1B1B26E0" />
+            <Poster id="seriesRing" visible="false" width="830" height="305" uri="pkg:/images/panel_ring.9.png" />
+            <Label id="seriesTitle" translation="[30,20]" width="600" height="44" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" text="Series guardadas" />
+            <Label id="seriesCount" translation="[600,22]" width="200" height="40" horizAlign="right" font="font:MediumBoldSystemFont" color="0xA9A9C4FF" />
+            <Group id="seriesThumbs" translation="[30,80]" />
+            <Label id="seriesEmpty" visible="false" translation="[30,90]" width="770" height="90" wrap="true" font="font:SmallSystemFont" color="0x9A9AAAFF" text="Aún no guardas series. En la ficha de una serie elige + Mi lista." />
+            <Label id="seriesHint" translation="[30,240]" width="770" height="36" font="font:SmallestSystemFont" color="0xA9A9C4FF" text="Pulsa OK para ver todas" />
+        </Group>
+
+        <!-- Peliculas guardadas (izquierda) -->
+        <Group id="moviesBox" translation="[160,710]">
+            <Poster id="moviesBg" width="830" height="305" uri="pkg:/images/panel.9.png" blendColor="0x1B1B26E0" />
+            <Poster id="moviesRing" visible="false" width="830" height="305" uri="pkg:/images/panel_ring.9.png" />
+            <Label id="moviesTitle" translation="[30,20]" width="600" height="44" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" text="Películas guardadas" />
+            <Label id="moviesCount" translation="[600,22]" width="200" height="40" horizAlign="right" font="font:MediumBoldSystemFont" color="0xA9A9C4FF" />
+            <Group id="moviesThumbs" translation="[30,80]" />
+            <Label id="moviesEmpty" visible="false" translation="[30,90]" width="770" height="90" wrap="true" font="font:SmallSystemFont" color="0x9A9AAAFF" text="Aún no guardas películas. En la ficha de una película elige + Mi lista." />
+            <Label id="moviesHint" translation="[30,240]" width="770" height="36" font="font:SmallestSystemFont" color="0xA9A9C4FF" text="Pulsa OK para ver todas" />
+        </Group>
+
+        <!-- Panel grande con la rejilla (2 filas de 3) -->
+        <Group id="overlay" visible="false">
+            <Rectangle width="1920" height="1080" color="0x000000FF" opacity="0.72" />
+            <Poster id="ovBg" translation="[480,70]" width="960" height="940" uri="pkg:/images/panel.9.png" blendColor="0x16161FF5" />
+            <Label id="ovTitle" translation="[525,100]" width="500" height="56" vertAlign="center" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+            <Label id="ovCount" translation="[1000,100]" width="395" height="56" vertAlign="center" horizAlign="right" font="font:SmallestSystemFont" color="0xA9A9C4FF" />
+            <MarkupGrid id="ovGrid" translation="[525,185]" itemComponentName="CollectionTile" numColumns="3" numRows="2" itemSize="[270,380]" itemSpacing="[30,30]" vertFocusAnimationStyle="floatingFocus" drawFocusFeedback="false" />
+        </Group>
+
+        <!-- Detalle de una mascota: silueta grande, progreso y criterios -->
+        <Group id="petOverlay" visible="false">
+            <Rectangle width="1920" height="1080" color="0x000000FF" opacity="0.78" />
+            <Poster id="pdBg" translation="[480,70]" width="960" height="940" uri="pkg:/images/panel.9.png" blendColor="0x16161FF5" />
+            <Poster id="pdCircle" translation="[610,110]" width="220" height="220" uri="pkg:/images/c/d220.png" blendColor="0x34344AFF" />
+            <Poster id="pdSprite" translation="[610,110]" width="220" height="220" />
+            <Poster id="pdLock" translation="[676,176]" width="88" height="88" uri="pkg:/images/s/ic_lock_44.png" />
+            <Label id="pdName" translation="[480,344]" width="960" height="60" horizAlign="center" vertAlign="center" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+            <Label id="pdState" translation="[480,404]" width="960" height="34" horizAlign="center" font="font:SmallBoldSystemFont" color="0xA9A9C4FF" />
+            <Rectangle id="pdTrack" translation="[560,456]" width="800" height="20" color="0x2A2A36FF" />
+            <Rectangle id="pdGlow" translation="[560,452]" width="0" height="28" color="0xF2C94CFF" opacity="0.28" />
+            <Rectangle id="pdFill" translation="[560,456]" width="0" height="20" color="0xF2C94CFF" />
+            <Label id="pdCount" translation="[480,486]" width="960" height="34" horizAlign="center" font="font:SmallSystemFont" color="0xFFFFFFFF" />
+            <Group id="pdItems" translation="[560,544]" />
+            <Label id="pdHint" translation="[520,930]" width="880" height="64" wrap="true" horizAlign="center" font="font:SmallestSystemFont" color="0x9A9AAAFF" />
+        </Group>
+        <!-- Detalle de una medalla: medalla grande, rango y requisitos -->
+        <Group id="medalOverlay" visible="false">
+            <Rectangle width="1920" height="1080" color="0x000000FF" opacity="0.78" />
+            <Poster id="mdBg" translation="[480,70]" width="960" height="940" uri="pkg:/images/panel.9.png" blendColor="0x16161FF5" />
+            <Poster id="mdCircle" translation="[602,102]" width="236" height="236" uri="pkg:/images/c/d220.png" blendColor="0x34344AFF" />
+            <Poster id="mdSprite" translation="[610,110]" width="220" height="220" />
+            <Poster id="mdLock" translation="[676,176]" width="88" height="88" uri="pkg:/images/s/ic_lock_44.png" />
+            <Label id="mdName" translation="[480,344]" width="960" height="60" horizAlign="center" vertAlign="center" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+            <Label id="mdState" translation="[480,404]" width="960" height="34" horizAlign="center" font="font:SmallBoldSystemFont" color="0xA9A9C4FF" />
+            <Rectangle id="mdTrack" translation="[560,456]" width="800" height="20" color="0x2A2A36FF" />
+            <Rectangle id="mdGlow" translation="[560,452]" width="0" height="28" color="0xF2C94CFF" opacity="0.28" />
+            <Rectangle id="mdFill" translation="[560,456]" width="0" height="20" color="0xF2C94CFF" />
+            <Label id="mdCount" translation="[480,486]" width="960" height="34" horizAlign="center" font="font:SmallSystemFont" color="0xFFFFFFFF" />
+            <Group id="mdItems" translation="[560,544]" />
+            <Label id="mdHint" translation="[520,930]" width="880" height="64" wrap="true" horizAlign="center" font="font:SmallestSystemFont" color="0x9A9AAAFF" />
+        </Group>
+        <Animation id="petGrow" duration="0.3" easeFunction="outQuad" control="stop">
+            <Vector2DFieldInterpolator fieldToInterp="pdCircle.translation" key="[0.0,1.0]" keyValue="[[670.0,170.0],[610.0,110.0]]" />
+            <Vector2DFieldInterpolator fieldToInterp="pdSprite.translation" key="[0.0,1.0]" keyValue="[[670.0,170.0],[610.0,110.0]]" />
+            <FloatFieldInterpolator fieldToInterp="pdCircle.width" key="[0.0,1.0]" keyValue="[100.0,220.0]" />
+            <FloatFieldInterpolator fieldToInterp="pdCircle.height" key="[0.0,1.0]" keyValue="[100.0,220.0]" />
+            <FloatFieldInterpolator fieldToInterp="pdSprite.width" key="[0.0,1.0]" keyValue="[100.0,220.0]" />
+            <FloatFieldInterpolator fieldToInterp="pdSprite.height" key="[0.0,1.0]" keyValue="[100.0,220.0]" />
+            <Vector2DFieldInterpolator fieldToInterp="pdLock.translation" key="[0.0,1.0]" keyValue="[[700.0,200.0],[676.0,176.0]]" />
+            <FloatFieldInterpolator fieldToInterp="pdLock.width" key="[0.0,1.0]" keyValue="[40.0,88.0]" />
+            <FloatFieldInterpolator fieldToInterp="pdLock.height" key="[0.0,1.0]" keyValue="[40.0,88.0]" />
+        </Animation>
+    </children>
+</component>

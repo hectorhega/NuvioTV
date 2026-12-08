@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="IptvScreen" extends="Group">
+    <interface>
+        <field id="accent" type="string" onChange="applyAccent" />
+        <field id="active" type="boolean" value="false" onChange="onActive" />
+        <field id="back" type="boolean" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/components/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Util.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Iptv.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/IptvScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Rectangle id="bg" width="1920" height="1080" color="0x000000FF" />
+        <!-- Cartel "TV en vivo" con icono verde parpadeante (como el del panel lateral). Centrado arriba de toda la pantalla, más grande. Se oculta en pantalla completa. -->
+        <Group id="liveBanner" translation="[814, 20]">
+            <Poster id="liveBannerIcon" width="64" height="64" uri="pkg:/images/ic_tv.png" blendColor="0x22C55EFF" loadDisplayMode="scaleToFit" />
+            <Label id="liveBannerText" translation="[80, 0]" width="240" height="64" vertAlign="center" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" text="TV en vivo" />
+        </Group>
+        <!-- Contenido de navegación (preview, lista, botones, desplegable). Se reconstruye en cada render. -->
+        <Group id="browse" />
+        <!-- Video: incrustado [80,82] 1280x720 (más grande, ocupa más a los lados); pantalla completa [0,0] 1920x1080. Va después de browse para cubrir el arte del preview. -->
+        <Video id="video" translation="[80,82]" width="1280" height="720" enableUI="false" enableTrickPlay="false" focusable="false" visible="false" />
+        <!-- Overlay de categorías (región "cats") -->
+        <Group id="catsOverlay" visible="false" />
+        <!-- Panel a pantalla completa (modos channels / categories) -->
+        <Group id="fullPanel" visible="false" />
+        <!-- OSD en vivo (solo pantalla completa) -->
+        <Group id="osd" visible="false">
+            <Poster translation="[0,680]" width="1920" height="400" uri="pkg:/images/player_bottom.png" loadDisplayMode="scaleToFill" />
+            <Poster id="osdLogo" translation="[110,850]" width="160" height="120" loadDisplayMode="scaleToFit" />
+            <Rectangle id="osdLiveBg" translation="[300,866]" width="120" height="40" color="0xFF3B3BFF" />
+            <Label id="osdLive" translation="[300,866]" width="120" height="40" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" text="EN VIVO" />
+            <Label id="osdName" translation="[440,860]" width="1300" height="60" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+            <Label id="osdInfo" translation="[440,930]" width="1300" height="40" font="font:SmallSystemFont" color="0xD0D0D8FF" />
+            <Label id="osdHint" translation="[440,985]" width="1300" height="36" font="font:SmallestSystemFont" color="0x9A9AAAFF" />
+        </Group>
+        <!-- Cargando / error -->
+        <Group id="loading" visible="false">
+            <BusySpinner id="loadSpin" translation="[932,470]" spinInterval="0.9" />
+            <Label id="loadText" translation="[160,570]" width="1600" horizAlign="center" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+        <Group id="errorBox" visible="false">
+            <Rectangle translation="[0,0]" width="1920" height="1080" color="0x000000FF" opacity="0.7" />
+            <Label id="errTitle" translation="[160,430]" width="1600" horizAlign="center" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+            <Label id="errText" translation="[260,530]" width="1400" horizAlign="center" wrap="true" maxLines="4" font="font:MediumSystemFont" color="0xC9C9D6FF" />
+        </Group>
+        <Timer id="osdTimer" duration="4" repeat="false" />
+        <Timer id="recTimer" duration="15" repeat="false" />
+        <Timer id="holdTimer" duration="0.06" repeat="true" />
+        <Timer id="zapTimer" duration="0.45" repeat="false" />
+        <Timer id="liveBlinkTimer" duration="0.8" repeat="true" />
+        <Timer id="listBlinkTimer" duration="0.8" repeat="true" />
+        <Timer id="listStopTimer" duration="1.5" repeat="false" />
+        <Timer id="wheelTimer" duration="0.03" repeat="true" />
+        <Timer id="pwTimer" duration="0.03" repeat="true" />
+    </children>
+</component>

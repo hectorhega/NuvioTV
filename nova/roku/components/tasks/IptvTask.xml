@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="IptvTask" extends="Task">
+    <interface>
+        <field id="listId" type="string" />
+        <field id="name" type="string" />
+        <field id="url" type="string" />
+        <field id="kind" type="string" value="m3u" />
+        <field id="user" type="string" />
+        <field id="pass" type="string" />
+        <field id="force" type="boolean" value="false" />
+        <field id="result" type="assocarray" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/components/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Util.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Iptv.brs" />
+    <script type="text/brightscript" uri="pkg:/components/tasks/IptvTask.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+</component>

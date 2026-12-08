@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MoodScreen" extends="Group">
+    <interface>
+        <field id="mood" type="string" value="terror" onChange="onMood" />
+        <field id="title" type="string" onChange="onTitle" />
+        <field id="info" type="string" onChange="onTitle" />
+        <field id="status" type="string" onChange="onStatus" />
+        <field id="content" type="node" onChange="onContent" />
+        <field id="loading" type="boolean" onChange="onLoading" />
+        <field id="active" type="boolean" onChange="onActive" />
+        <field id="muted" type="boolean" value="false" onChange="onMuted" />
+        <field id="level" type="integer" value="75" onChange="onLevel" />
+        <field id="addItems" type="array" alwaysNotify="true" onChange="onAddItems" />
+        <field id="topContent" type="node" onChange="onTopContent" />
+        <field id="addTop" type="array" alwaysNotify="true" onChange="onAddTop" />
+        <field id="railTitle" type="string" onChange="onRailTitle" />
+        <field id="event" type="assocarray" alwaysNotify="true" />
+        <field id="refocus" type="boolean" alwaysNotify="true" onChange="onRefocus" />
+        <field id="focusBar" type="boolean" alwaysNotify="true" onChange="onFocusBar" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/components/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/components/MoodTheme.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/MoodScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Rectangle id="bg" width="1920" height="1080" color="0x0A0205FF" />
+        <Group id="artStage" scaleRotateCenter="[960,540]">
+            <Poster id="bgArt" width="1920" height="1080" loadWidth="960" loadHeight="540" loadDisplayMode="scaleToFill" />
+        </Group>
+        <Poster id="glowA" uri="pkg:/images/fx_dot.png" translation="[-460,-560]" width="1400" height="1400" opacity="0.3" />
+        <Poster id="glowB" uri="pkg:/images/fx_dot.png" translation="[780,240]" width="1400" height="1400" opacity="0.26" />
+        <MarkupGrid id="grid" translation="[32,170]" itemComponentName="PosterItem" numColumns="6" numRows="2" itemSize="[300,400]" itemSpacing="[10,18]" vertFocusAnimationStyle="floatingFocus" drawFocusFeedback="false" focusBitmapBlendColor="0xFFFFFFFF" />
+        <Group id="bar" translation="[0,36]">
+            <Poster id="btn0bg" translation="[80,0]" width="330" height="72" uri="pkg:/images/pill.9.png" blendColor="0x000000B0" />
+            <Label id="btn0txt" translation="[80,0]" width="330" height="72" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+            <Poster id="btn1bg" translation="[430,0]" width="390" height="72" uri="pkg:/images/pill.9.png" blendColor="0x000000B0" />
+            <Label id="btn1txt" translation="[430,0]" width="390" height="72" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+            <Poster id="btn2bg" translation="[840,0]" width="176" height="72" uri="pkg:/images/pill.9.png" blendColor="0x000000B0" />
+            <Poster id="btn2ic" translation="[860,16]" width="40" height="40" uri="pkg:/images/ic_vol_on.png" loadDisplayMode="scaleToFit" blendColor="0xFFFFFFFF" />
+            <Poster id="btn2x" visible="false" translation="[908,20]" width="32" height="32" uri="pkg:/images/ic_cross_red.png" loadDisplayMode="scaleToFit" />
+            <Label id="btn2lbl" translation="[908,0]" width="120" height="72" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+        <Label id="titleLabel" translation="[960,36]" width="880" height="72" horizAlign="right" vertAlign="center" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="statusLabel" visible="false" translation="[260,480]" width="1400" height="160" horizAlign="center" vertAlign="center" wrap="true" maxLines="3" font="font:MediumSystemFont" color="0xE5E7EBFF" />
+        <Label id="loadText" visible="false" translation="[0,1040]" width="1920" height="32" horizAlign="center" vertAlign="center" font="font:SmallestSystemFont" color="0xE5E7EBFF" />
+        <Timer id="guardTimer" duration="0.8" repeat="false" />
+        <Group id="barFocus" />
+        <Timer id="focusLoop" duration="0.5" repeat="true" />
+        <Animation id="artMove" duration="26" repeat="true" easeFunction="inOutQuad">
+            <Vector2DFieldInterpolator key="[0.0, 0.5, 1.0]" keyValue="[[1.0,1.0],[1.12,1.12],[1.0,1.0]]" fieldToInterp="artStage.scale" />
+            <Vector2DFieldInterpolator key="[0.0, 0.5, 1.0]" keyValue="[[0.0,0.0],[-70.0,-36.0],[0.0,0.0]]" fieldToInterp="artStage.translation" />
+        </Animation>
+        <Animation id="glowMoveA" duration="14" repeat="true" easeFunction="inOutQuad">
+            <Vector2DFieldInterpolator key="[0.0, 0.5, 1.0]" keyValue="[[-460.0,-560.0],[-120.0,-380.0],[-460.0,-560.0]]" fieldToInterp="glowA.translation" />
+            <FloatFieldInterpolator key="[0.0, 0.5, 1.0]" keyValue="[0.22, 0.38, 0.22]" fieldToInterp="glowA.opacity" />
+        </Animation>
+        <Animation id="glowMoveB" duration="17" repeat="true" easeFunction="inOutQuad">
+            <Vector2DFieldInterpolator key="[0.0, 0.5, 1.0]" keyValue="[[780.0,240.0],[420.0,60.0],[780.0,240.0]]" fieldToInterp="glowB.translation" />
+            <FloatFieldInterpolator key="[0.0, 0.5, 1.0]" keyValue="[0.2, 0.34, 0.2]" fieldToInterp="glowB.opacity" />
+        </Animation>
+        <!-- Misma expansión de portada que en la pantalla Más; aplicada aquí sin alterar Más. -->
+        <Rectangle id="spotlightDim" visible="false" translation="[0,0]" width="1920" height="1080" color="0x000000FF" opacity="0.0" />
+        <!-- Las partículas del modo ambiente quedan por encima del oscurecimiento. -->
+        <MoodFx id="ambBack" layer="back" density="0.85" />
+        <MoodFx id="ambFront" layer="front" density="0.85" />
+        <Poster id="spotlight" visible="false" translation="[682,170]" width="555" height="740" loadDisplayMode="scaleToZoom" />
+        <Label id="spotlightTitle" visible="false" translation="[410,930]" width="1100" height="82" horizAlign="center" vertAlign="center" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Timer id="spotlightTimer" duration="3.0" repeat="false" />
+        <Animation id="spotlightAnimation" duration="0.82" easeFunction="outCubic" repeat="false">
+            <Vector2DFieldInterpolator fieldToInterp="spotlight.scale" key="[0.0, 1.0]" keyValue="[0.88, 0.88, 1.0, 1.0]" />
+            <FloatFieldInterpolator fieldToInterp="spotlight.opacity" key="[0.0, 1.0]" keyValue="[0.0, 1.0]" />
+            <FloatFieldInterpolator fieldToInterp="spotlightTitle.opacity" key="[0.0, 1.0]" keyValue="[0.0, 1.0]" />
+            <FloatFieldInterpolator fieldToInterp="spotlightDim.opacity" key="[0.0, 1.0]" keyValue="[0.0, 0.72]" />
+        </Animation>
+    </children>
+</component>

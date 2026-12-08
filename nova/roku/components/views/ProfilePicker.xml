@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ProfilePicker" extends="Group">
+    <interface>
+        <field id="profiles" type="array" onChange="build" />
+        <field id="selected" type="string" alwaysNotify="true" />
+        <field id="action" type="string" alwaysNotify="true" />
+        <field id="targetId" type="string" />
+        <field id="chosenAvatar" type="string" alwaysNotify="true" />
+        <field id="focusedId" type="string" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Mask.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/components/I18n.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Util.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/ProfilePicker.brs" />
+    <script type="text/brightscript" uri="pkg:/source/bslib.brs" />
+    <children>
+        <Rectangle width="1920" height="1080" color="0x000000FF" />
+        <Poster id="glow" translation="[160,140]" width="1600" height="1000" uri="pkg:/images/glow.png" loadDisplayMode="scaleToFill" opacity="0.55" />
+        <Label id="heading" translation="[0,250]" width="1920" horizAlign="center" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" text="¿Quién está viendo?" />
+        <Label id="subheading" translation="[0,340]" width="1920" horizAlign="center" font="font:MediumSystemFont" color="0xB4B4C0FF" text="Cada perfil tiene su propia lista y su propio progreso." />
+        <Group id="row" translation="[0,440]" />
+        <Timer id="namePulse" repeat="true" duration="0.55" />
+        <Group id="avatarDrawer" visible="false" translation="[470,690]">
+            <Rectangle width="980" height="250" color="0x171720B8" />
+            <Label id="avatarTitle" translation="[0,18]" width="980" height="42" horizAlign="center" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" text="Elige tu avatar" />
+            <Group id="avatarChoices" translation="[80,82]" />
+            <Label translation="[0,202]" width="980" height="30" horizAlign="center" font="font:SmallestSystemFont" color="0xC9C9D4FF" text="◀ ▶ Elegir     OK Confirmar     Atrás Cerrar" />
+        </Group>
+        <Label id="instructions" translation="[40,1000]" width="1840" horizAlign="center" font="font:SmallSystemFont" color="0x9292A0FF" text="↑ Cambiar avatar    ↓ Cambiar nombre    * Borrar perfil    OK Entrar / Agregar perfil    Atrás Volver" />
+    </children>
+</component>

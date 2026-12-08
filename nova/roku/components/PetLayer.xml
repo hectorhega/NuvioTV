@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="PetLayer" extends="Group">
+    <interface>
+        <field id="petId" type="string" value="seta" onChange="onPetId" />
+        <field id="shown" type="boolean" value="false" onChange="onShown" />
+        <field id="zone" type="vector2d" value="[1700,40]" onChange="onZone" />
+        <field id="petScale" type="float" value="1.0" onChange="onScale" />
+        <field id="walkRange" type="vector2d" value="[1280,1700]" />
+        <field id="play" type="string" value="" alwaysNotify="true" onChange="onPlay" />
+        <field id="holdAnim" type="string" value="" />
+        <field id="holdAct" type="string" value="" />
+        <field id="hold" type="string" value="" onChange="onHold" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/PetLayer.brs" />
+    <children>
+        <Group id="root" translation="[1700,40]">
+            <Group id="flip" scaleRotateCenter="[96,96]">
+                <Group id="breathG" scaleRotateCenter="[96,172]">
+                    <Group id="poses" />
+                    <Group id="frames" />
+                </Group>
+            </Group>
+        </Group>
+        <Animation id="breath" duration="2.4" repeat="true" easeFunction="inOutSine">
+            <Vector2DFieldInterpolator fieldToInterp="breathG.scale" key="[0.0,0.5,1.0]" keyValue="[[1.0,1.0],[1.035,0.965],[1.0,1.0]]" />
+        </Animation>
+        <Animation id="shake" duration="0.24" repeat="true" easeFunction="linear">
+            <Vector2DFieldInterpolator fieldToInterp="flip.translation" key="[0.0,0.25,0.5,0.75,1.0]" keyValue="[[0,0],[3,0],[0,0],[-3,0],[0,0]]" />
+        </Animation>
+        <Animation id="bounce" duration="0.7" repeat="true" easeFunction="inOutSine">
+            <Vector2DFieldInterpolator fieldToInterp="flip.translation" key="[0.0,0.5,1.0]" keyValue="[[0,0],[0,-9],[0,0]]" />
+        </Animation>
+        <Timer id="blinkT" duration="3.7" repeat="true" />
+        <Timer id="openT" duration="0.14" repeat="false" />
+        <Timer id="poseT" duration="4" repeat="false" />
+        <Timer id="frameT" duration="0.09" repeat="true" />
+        <Timer id="eventT" duration="28" repeat="true" />
+        <Timer id="introT" duration="1.4" repeat="false" />
+        <Timer id="holdT" duration="8" repeat="true" />
+    </children>
+</component>
