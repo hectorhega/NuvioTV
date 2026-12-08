@@ -27,7 +27,8 @@ sealed interface NovaState {
     data object Checking : NovaState
     data class NeedsPairing(val code: String?, val offline: Boolean) : NovaState
     data class Suspended(val untilMillis: Long) : NovaState
-    data object Active : NovaState
+    /** [untilMillis]: fin del saldo de creditos (null = sin limite). */
+    data class Active(val untilMillis: Long?, val kidName: String?) : NovaState
 }
 
 /**
@@ -43,6 +44,8 @@ object NovaGuard {
     private const val KEY_UNTIL = "suspended_until"
     private const val KEY_CODE = "pair_code"
     private const val KEY_CLOCK_OFFSET = "clock_offset"
+    private const val KEY_SERVICE_UNTIL = "service_until"
+    private const val KEY_KID = "kid_name"
 
     private const val POLL_ACTIVE_MS = 60_000L
     private const val POLL_PAIRING_MS = 5_000L
@@ -72,6 +75,7 @@ object NovaGuard {
         loop = scope.launch {
             while (isActive) {
                 checkNow()
+                expireIfNeeded()
                 val wait = if (_state.value is NovaState.NeedsPairing) POLL_PAIRING_MS else POLL_ACTIVE_MS
                 delay(wait)
             }
@@ -103,7 +107,23 @@ object NovaGuard {
         return when {
             !p.getBoolean(KEY_LINKED, false) -> NovaState.NeedsPairing(p.getString(KEY_CODE, null), offline = true)
             until > now() -> NovaState.Suspended(until)
-            else -> NovaState.Active
+            else -> {
+                val service = p.getLong(KEY_SERVICE_UNTIL, -1L)
+                when {
+                    service == -1L -> NovaState.Active(null, p.getString(KEY_KID, null))
+                    service <= now() -> NovaState.Suspended(0L)          // se acabo el saldo
+                    else -> NovaState.Active(service, p.getString(KEY_KID, null))
+                }
+            }
+        }
+    }
+
+    /** Revisa con el reloj local si el saldo ya se acabo (sin esperar al servidor). */
+    fun expireIfNeeded() {
+        val s = _state.value
+        if (s is NovaState.Active && s.untilMillis != null && s.untilMillis <= now()) {
+            _state.value = NovaState.Suspended(0L)
+            refresh()
         }
     }
 
@@ -145,18 +165,23 @@ object NovaGuard {
         val code = json.optString("pair_code").takeIf { it.isNotBlank() && it != "null" }
         val suspended = json.optBoolean("suspended", false)
         val until = if (suspended) json.optLong("suspended_until_ms", 0L) else 0L
+        val hasKid = !json.isNull("kid_name")
+        val kidName = if (hasKid) json.optString("kid_name") else null
+        val serviceUntil = if (hasKid && !json.isNull("service_until_ms")) json.optLong("service_until_ms", 0L) else if (hasKid) 0L else -1L
 
         prefs().edit()
             .putLong(KEY_CLOCK_OFFSET, offset)
             .putBoolean(KEY_LINKED, linked)
             .putLong(KEY_UNTIL, until)
             .putString(KEY_CODE, code)
+            .putLong(KEY_SERVICE_UNTIL, serviceUntil)
+            .putString(KEY_KID, kidName)
             .apply()
 
         _state.value = when {
             !linked -> NovaState.NeedsPairing(code, offline = false)
             suspended -> NovaState.Suspended(until)
-            else -> NovaState.Active
+            else -> NovaState.Active(serviceUntil.takeIf { it > 0 }, kidName)
         }
     }
 }

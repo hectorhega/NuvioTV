@@ -21,6 +21,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,8 +54,12 @@ private val NovaMuted = Color(0xFFA1A1AA)
 @Composable
 fun NovaGate(content: @Composable () -> Unit) {
     val state by NovaGuard.state.collectAsState()
-    if (state == NovaState.Active) {
-        content()
+    val active = state as? NovaState.Active
+    if (active != null) {
+        Box(Modifier.fillMaxSize()) {
+            content()
+            active.untilMillis?.let { CreditWarning(it) }
+        }
         return
     }
 
@@ -68,7 +74,7 @@ fun NovaGate(content: @Composable () -> Unit) {
             NovaState.Checking -> NovaLogo(size = 160)
             is NovaState.NeedsPairing -> PairingScreen(s)
             is NovaState.Suspended -> SuspendedScreen()
-            NovaState.Active -> Unit
+            is NovaState.Active -> Unit
         }
     }
 }
@@ -174,5 +180,37 @@ fun NovaLogo(size: Int, dimmed: Boolean = false) {
         }
         drawPath(n, Color.White, style = Stroke(width = w * 0.11f, cap = StrokeCap.Round, join = StrokeJoin.Round))
         if (!dimmed) drawCircle(NovaGold, radius = w * 0.045f, center = Offset(w * 0.84f, w * 0.17f))
+    }
+}
+
+/** Aviso en la esquina cuando quedan menos de 2 dias de saldo. */
+@Composable
+private fun CreditWarning(untilMillis: Long) {
+    val now by produceState(System.currentTimeMillis(), untilMillis) {
+        while (true) {
+            value = System.currentTimeMillis()
+            NovaGuard.expireIfNeeded()
+            delay(30_000)
+        }
+    }
+    val left = untilMillis - now
+    if (left > 48L * 3600_000L || left <= 0) return
+    val hours = left / 3600_000L
+    val text = when {
+        hours >= 24 -> "Tu servicio vence en 1 día"
+        hours >= 1 -> "Tu servicio vence en $hours h"
+        else -> "Tu servicio vence en ${(left / 60_000L).coerceAtLeast(1)} min"
+    }
+    Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.TopEnd) {
+        Row(
+            Modifier.clip(RoundedCornerShape(50)).background(Color(0xE6111114))
+                .padding(horizontal = 18.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(Modifier.size(10.dp).clip(RoundedCornerShape(50)).background(if (hours < 6) NovaRed else NovaGold))
+            Spacer(Modifier.width(10.dp))
+            Text(text, color = NovaText, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+            Text("  ·  Recarga tus créditos", color = NovaMuted, fontSize = 16.sp)
+        }
     }
 }

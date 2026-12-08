@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Nova TV Premium · Mi cuenta</title>
+<style>
+  :root { --red:#dc2626; --gold:#fbbf24; --bg:#0b0b0f; --card:#17171c; --line:#2a2a31; --text:#f5f5f5; --muted:#a1a1aa; --green:#22c55e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:520px; margin:0 auto; padding:18px 14px 60px; }
+  header { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+  .logo { width:40px; height:40px; flex:none; }
+  .brand { font-size:21px; font-weight:600; }
+  .pill { background:var(--gold); color:#7c2d12; font-size:11px; font-weight:700; padding:3px 9px; border-radius:99px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; margin-bottom:12px; }
+  .hello { font-size:15px; color:var(--muted); }
+  h2 { font-size:16px; margin:0 0 12px; font-weight:600; }
+  .status { display:inline-block; font-size:12px; font-weight:700; padding:4px 10px; border-radius:99px; }
+  .on { background:#12301d; color:#86efac; } .off { background:#3b1313; color:#fca5a5; } .wait { background:#3a2e0b; color:var(--gold); }
+  .count { font-size:40px; font-weight:800; margin:10px 0 2px; letter-spacing:-.5px; }
+  .meta { color:var(--muted); font-size:13px; line-height:1.5; }
+  .bar { height:10px; background:#26262d; border-radius:99px; margin:14px 0 6px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--green); border-radius:99px; transition:width .4s; }
+  .alert { border-radius:14px; padding:12px 14px; margin-bottom:12px; font-size:14px; font-weight:600; }
+  .alert.red { background:#3b1313; color:#fca5a5; } .alert.gold { background:#3a2e0b; color:var(--gold); }
+  .packs { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+  .packs button { background:#26262d; color:var(--text); border:2px solid transparent; border-radius:14px; padding:14px 6px; font-family:inherit; cursor:pointer; }
+  .packs button b { display:block; font-size:24px; }
+  .packs button b::after { content:" créditos"; display:block; font-size:11px; font-weight:500; color:var(--muted); }
+  .packs button span { font-size:12px; color:var(--muted); }
+  .packs button.sel { border-color:var(--gold); background:#3a2e0b; }
+  .photoBtn { display:block; text-align:center; border:2px dashed var(--line); border-radius:14px; padding:18px; margin-top:12px; color:var(--muted); cursor:pointer; }
+  .photoBtn img { max-width:100%; max-height:260px; border-radius:10px; display:block; margin:0 auto; }
+  button.primary, button.ghost { width:100%; border:0; border-radius:12px; padding:14px; font-size:16px; font-weight:700; margin-top:12px; cursor:pointer; font-family:inherit; }
+  .primary { background:var(--red); color:#fff; }
+  .ghost { background:transparent; color:var(--text); border:1px solid var(--line) !important; }
+  button:disabled { opacity:.5; }
+  .msg { font-size:14px; margin-top:10px; min-height:1em; }
+  .err { color:#fca5a5; } .good { color:#86efac; }
+  .hist { display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line); }
+  .hist:first-of-type { border-top:0; }
+  .hist .t { flex:1; font-size:14px; }
+  .hidden { display:none !important; }
+  .center { text-align:center; padding:40px 10px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#dc2626"/><polyline points="33,72 33,28 67,72 67,28" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="17" r="4.5" fill="#fbbf24"/></svg>
+    <span class="brand">nova tv</span><span class="pill">premium</span>
+  </header>
+
+  <div id="loading" class="center">Cargando tu cuenta…</div>
+  <div id="bad" class="center hidden">Este enlace no es válido.<br>Pide a tu proveedor que te envíe tu enlace de nuevo.</div>
+
+  <div id="app" class="hidden">
+    <div id="alert" class="alert hidden"></div>
+
+    <div class="card">
+      <div class="hello">Hola, <b id="kidName"></b></div>
+      <div style="margin-top:10px"><span id="status" class="status"></span></div>
+      <div id="count" class="count"></div>
+      <div id="until" class="meta"></div>
+      <div class="bar"><div id="bar"></div></div>
+      <div id="tvs" class="meta"></div>
+    </div>
+
+    <div class="card">
+      <h2>Recargar con un vale</h2>
+      <div class="packs">
+        <button data-c="10"><b>10</b><span>3 días</span></button>
+        <button data-c="50"><b>50</b><span>15 días</span></button>
+        <button data-c="100"><b>100</b><span>1 mes</span></button>
+      </div>
+      <label class="photoBtn" id="photoBtn">
+        <input id="photo" type="file" accept="image/*" capture="environment" class="hidden">
+        <span id="photoTxt">📷 Toca para tomar foto de tu vale</span>
+      </label>
+      <button id="send" class="primary" disabled>Enviar vale</button>
+      <div id="sendMsg" class="msg"></div>
+    </div>
+
+    <div class="card">
+      <h2>Mis movimientos</h2>
+      <div id="history"></div>
+    </div>
+
+    <button id="installBtn" class="ghost hidden">📲 Instalar app en mi celular</button>
+    <button id="notifyBtn" class="ghost hidden">🔔 Activar recordatorios de saldo</button>
+    <div class="meta" style="text-align:center;margin-top:16px">Cliente desde <span id="since"></span></div>
+  </div>
+</main>
+
+<script>
+  // ====== CONFIGURACION (la misma del panel) ======
+  const SUPABASE_URL = "https://TU-PROYECTO.supabase.co";
+  const SUPABASE_ANON_KEY = "TU-ANON-KEY";
+  // =================================================
+
+  const PACKS = { 10: 3, 50: 15, 100: 30 };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fmt = new Intl.DateTimeFormat("es-MX", { weekday:"long", day:"numeric", month:"long", hour:"numeric", minute:"2-digit" });
+  const fmtShort = new Intl.DateTimeFormat("es-MX", { day:"numeric", month:"short" });
+
+  // el enlace trae ?t=TOKEN; se guarda para cuando abra la app instalada
+  const qsToken = new URLSearchParams(location.search).get("t");
+  if (qsToken) try { localStorage.setItem("nova_token", qsToken); } catch (e) {}
+  let token = qsToken; try { token = token || localStorage.getItem("nova_token"); } catch (e) {}
+
+  async function rpc(fn, args) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+      body: JSON.stringify(args)
+    });
+    const data = await r.json().catch(() => null);
+    if (!r.ok) throw new Error(data?.message || "Error de conexión");
+    return data;
+  }
+
+  let info = null, offset = 0;
+  function remaining() { return info?.service_until_ms ? info.service_until_ms - (Date.now() + offset) : 0; }
+  function human(ms) {
+    if (ms <= 0) return "0 días";
+    const d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), m = Math.floor(ms % 3600000 / 60000);
+    return d ? `${d} día${d > 1 ? "s" : ""} ${h} h` : h ? `${h} h ${m} min` : `${m} min`;
+  }
+
+  function renderSaldo() {
+    const ms = remaining();
+    $("status").className = "status " + (ms > 0 ? "on" : "off");
+    $("status").textContent = ms > 0 ? "Servicio activo" : "Servicio suspendido";
+    $("count").textContent = human(ms);
+    $("until").textContent = ms > 0 ? "Vence el " + fmt.format(new Date(info.service_until_ms)) : "Envía un vale para reactivar tu servicio";
+    $("bar").style.width = Math.min(100, ms / (30 * 86400000) * 100) + "%";
+    $("bar").style.background = ms < 86400000 ? "var(--red)" : ms < 2 * 86400000 ? "var(--gold)" : "var(--green)";
+    const a = $("alert");
+    const pend = info.history.some(v => v.status === "pendiente");
+    if (ms <= 0) { a.className = "alert red"; a.textContent = pend ? "⏳ Tu servicio está suspendido. Tu vale está en revisión." : "⛔ Tu servicio está suspendido. Envía un vale para reactivarlo."; }
+    else if (ms < 86400000) { a.className = "alert red"; a.textContent = "⚠️ Te queda menos de 1 día de servicio."; }
+    else if (ms < 2 * 86400000) { a.className = "alert gold"; a.textContent = "⏰ Te quedan menos de 2 días. ¡Junta tus créditos!"; }
+    else a.className = "alert hidden";
+  }
+
+  function render() {
+    $("kidName").textContent = info.name;
+    $("since").textContent = new Intl.DateTimeFormat("es-MX", { day:"numeric", month:"long", year:"numeric" }).format(new Date(info.created_at));
+    $("tvs").textContent = info.devices.length ? "📺 " + info.devices.join(", ") : "";
+    renderSaldo();
+    const label = { pendiente: ["wait", "En revisión"], aprobado: ["on", "Aprobado"], rechazado: ["off", "Rechazado"] };
+    $("history").innerHTML = info.history.length ? info.history.map(v => {
+      const [cls, txt] = v.source === "admin" && v.status === "aprobado" ? ["on", "Bonificación"] : label[v.status];
+      return `<div class="hist"><div class="t"><b>${v.credits} créditos</b> · ${PACKS[v.credits]} días<div class="meta">${fmtShort.format(new Date(v.created_at))}${v.note ? " · " + esc(v.note) : ""}</div></div><span class="status ${cls}">${txt}</span></div>`;
+    }).join("") : `<div class="meta">Aún no tienes movimientos.</div>`;
+  }
+
+  async function load() {
+    if (!token) { $("loading").classList.add("hidden"); $("bad").classList.remove("hidden"); return; }
+    try {
+      info = await rpc("nova_kid_info", { p_token: token });
+      offset = info.server_time_ms - Date.now();
+      $("loading").classList.add("hidden"); $("app").classList.remove("hidden");
+      render();
+      saveConfigForWorker();
+    } catch (e) {
+      $("loading").classList.add("hidden"); $("bad").classList.remove("hidden");
+      if (!/no valido/i.test(e.message)) $("bad").textContent = "No hay conexión. Intenta de nuevo.";
+    }
+  }
+
+  // ----------------------------------------------------------- enviar vale
+  let credits = 0, photoData = null;
+  document.querySelectorAll(".packs button").forEach(b => b.onclick = () => {
+    credits = +b.dataset.c;
+    document.querySelectorAll(".packs button").forEach(x => x.classList.toggle("sel", x === b));
+    $("send").disabled = !(credits && photoData);
+  });
+
+  $("photo").onchange = async () => {
+    const file = $("photo").files[0]; if (!file) return;
+    $("photoTxt").textContent = "Procesando foto…";
+    photoData = await compress(file);
+    $("photoTxt").innerHTML = `<img src="${photoData}" alt="Vale">`;
+    $("send").disabled = !(credits && photoData);
+  };
+
+  function compress(file) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 1280, s = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL("image/jpeg", 0.72));
+        URL.revokeObjectURL(img.src);
+      };
+      img.onerror = reject;
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  $("send").onclick = async () => {
+    const m = $("sendMsg"); $("send").disabled = true; m.className = "msg"; m.textContent = "Enviando…";
+    try {
+      await rpc("nova_kid_submit", { p_token: token, p_credits: credits, p_photo: photoData });
+      m.className = "msg good"; m.textContent = "✅ Vale enviado. Tu proveedor lo revisará pronto.";
+      photoData = null; credits = 0; $("photo").value = "";
+      $("photoTxt").textContent = "📷 Toca para tomar foto de tu vale";
+      document.querySelectorAll(".packs button").forEach(x => x.classList.remove("sel"));
+      await load();
+    } catch (e) { m.className = "msg err"; m.textContent = e.message; $("send").disabled = false; }
+  };
+
+  // ------------------------------------------- instalar app y recordatorios
+  let installEvt = null;
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; $("installBtn").classList.remove("hidden"); });
+  $("installBtn").onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $("installBtn").classList.add("hidden"); };
+
+  async function saveConfigForWorker() {
+    if (!("caches" in window)) return;
+    const cache = await caches.open("nova-config");
+    await cache.put("/__nova_cfg", new Response(JSON.stringify({ url: SUPABASE_URL, key: SUPABASE_ANON_KEY, token })));
+  }
+
+  async function setupReminders() {
+    const reg = await navigator.serviceWorker.ready;
+    if ("periodicSync" in reg) {
+      try { await reg.periodicSync.register("nova-saldo", { minInterval: 6 * 3600 * 1000 }); } catch (e) {}
+    }
+  }
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").then(async () => {
+      if ("Notification" in window) {
+        if (Notification.permission === "granted") setupReminders();
+        else if (Notification.permission !== "denied") $("notifyBtn").classList.remove("hidden");
+      }
+    });
+  }
+  $("notifyBtn").onclick = async () => {
+    const p = await Notification.requestPermission();
+    if (p === "granted") {
+      $("notifyBtn").classList.add("hidden");
+      await setupReminders();
+      const reg = await navigator.serviceWorker.ready;
+      reg.showNotification("Nova TV Premium", { body: "Listo, te avisaremos cuando se te esté acabando el saldo.", icon: "icon-192.png", badge: "icon-192.png" });
+    }
+  };
+
+  setInterval(() => info && renderSaldo(), 30000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+  load();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Nova TV Premium",
+  "short_name": "Nova TV",
+  "description": "Tu cuenta de Nova TV Premium: saldo, recargas y vales",
+  "start_url": "hijo.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0b0f",
+  "theme_color": "#0b0b0f",
+  "lang": "es-MX",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

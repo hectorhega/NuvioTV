@@ -4,129 +4,165 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0f">
-<title>Nova TV Premium · Panel</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Nova TV Premium · Administrador</title>
 <style>
   :root { --red:#dc2626; --gold:#fbbf24; --bg:#0b0b0f; --card:#17171c; --line:#2a2a31; --text:#f5f5f5; --muted:#a1a1aa; --green:#22c55e; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:560px; margin:0 auto; padding:20px 16px 60px; }
-  header { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
-  .logo { width:44px; height:44px; }
-  .brand { font-size:22px; font-weight:600; }
-  .pill { background:var(--gold); color:#7c2d12; font-size:12px; font-weight:600; padding:3px 10px; border-radius:99px; }
+  main { max-width:600px; margin:0 auto; padding:18px 14px 80px; }
+  header { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+  .logo { width:40px; height:40px; flex:none; }
+  .brand { font-size:21px; font-weight:600; }
+  .pill { background:var(--gold); color:#7c2d12; font-size:11px; font-weight:700; padding:3px 9px; border-radius:99px; }
   .spacer { flex:1; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:14px; }
-  h2 { font-size:16px; margin:0 0 12px; font-weight:600; }
+  .tabs { display:flex; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:5px; margin-bottom:16px; position:sticky; top:8px; z-index:5; }
+  .tabs button { flex:1; background:transparent; color:var(--muted); padding:10px 6px; font-size:14px; position:relative; }
+  .tabs button.on { background:#26262d; color:var(--text); }
+  .badge { background:var(--red); color:#fff; font-size:11px; border-radius:99px; padding:1px 7px; margin-left:4px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:12px; }
+  h1 { font-size:20px; margin:0; font-weight:600; }
+  h2 { font-size:16px; margin:0 0 10px; font-weight:600; }
   label { display:block; font-size:13px; color:var(--muted); margin:10px 0 6px; }
-  input { width:100%; padding:12px; border-radius:10px; border:1px solid var(--line); background:#0f0f13; color:var(--text); font-size:16px; }
+  input, select { width:100%; padding:12px; border-radius:10px; border:1px solid var(--line); background:#0f0f13; color:var(--text); font-size:16px; }
   input.code { text-transform:uppercase; letter-spacing:6px; font-size:22px; text-align:center; }
-  button { border:0; border-radius:10px; padding:12px 14px; font-size:15px; font-weight:600; cursor:pointer; }
+  button { border:0; border-radius:10px; padding:11px 13px; font-size:14px; font-weight:600; cursor:pointer; font-family:inherit; }
   button:disabled { opacity:.5; }
-  .primary { background:var(--red); color:#fff; width:100%; margin-top:14px; }
+  .primary { background:var(--red); color:#fff; }
+  .wide { width:100%; margin-top:14px; }
   .ghost { background:transparent; color:var(--muted); border:1px solid var(--line); }
+  .wa { background:#128c4a; color:#fff; }
   .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
-  .row button { flex:1 1 30%; }
+  .row > * { flex:1 1 28%; }
+  .gold { background:#3a2e0b; color:var(--gold); }
   .warn { background:#3b1313; color:#fca5a5; }
   .ok { background:#12301d; color:#86efac; }
-  .dev-head { display:flex; align-items:center; gap:10px; }
-  .dev-name { font-size:18px; font-weight:600; }
-  .status { font-size:12px; font-weight:600; padding:4px 10px; border-radius:99px; }
-  .on { background:#12301d; color:#86efac; }
-  .off { background:#3b1313; color:#fca5a5; }
-  .meta { color:var(--muted); font-size:13px; margin-top:6px; }
-  .links { display:flex; gap:16px; margin-top:12px; }
+  .head { display:flex; align-items:center; gap:10px; }
+  .name { font-size:18px; font-weight:600; }
+  .status { font-size:12px; font-weight:700; padding:4px 10px; border-radius:99px; white-space:nowrap; }
+  .on { background:#12301d; color:#86efac; } .off { background:#3b1313; color:#fca5a5; } .wait { background:#3a2e0b; color:var(--gold); }
+  .meta { color:var(--muted); font-size:13px; margin-top:6px; line-height:1.5; }
+  .big { font-size:26px; font-weight:700; margin-top:10px; }
+  .bar { height:8px; background:#26262d; border-radius:99px; margin-top:8px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--green); border-radius:99px; }
+  .links { display:flex; gap:16px; margin-top:12px; flex-wrap:wrap; }
   .links a { color:var(--muted); font-size:13px; }
   .msg { font-size:14px; margin-top:10px; min-height:1em; }
   .err { color:#fca5a5; } .good { color:#86efac; }
-  .empty { color:var(--muted); text-align:center; padding:20px 0; }
-  .hidden { display:none; }
-  .top { display:flex; align-items:flex-start; gap:12px; margin-bottom:16px; }
+  .empty { color:var(--muted); text-align:center; padding:24px 10px; }
+  .voucher img { width:100%; border-radius:12px; margin-top:12px; background:#000; max-height:420px; object-fit:contain; }
+  .top { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
   .top > div { flex:1; }
-  h1 { font-size:22px; margin:0; font-weight:600; }
-  .addbtn { background:var(--red); color:#fff; white-space:nowrap; }
-  .full { width:100%; margin-top:8px; }
-  .empty-cta { text-align:center; padding:28px 10px; }
-  .empty-cta p { color:var(--muted); margin:0 0 16px; }
+  .hidden { display:none !important; }
+  .chips { display:flex; gap:8px; margin-top:8px; }
+  .chips button { flex:1; background:#26262d; color:var(--text); }
+  .chips button.sel { background:var(--gold); color:#7c2d12; }
 </style>
 </head>
 <body>
 <main>
   <header>
     <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#dc2626"/><polyline points="33,72 33,28 67,72 67,28" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="17" r="4.5" fill="#fbbf24"/></svg>
-    <span class="brand">nova tv</span><span class="pill">premium</span>
+    <span class="brand">nova tv</span><span class="pill">admin</span>
     <span class="spacer"></span>
     <button id="logout" class="ghost hidden">Salir</button>
   </header>
 
-  <!-- Inicio de sesion -->
   <section id="login" class="card hidden">
     <h2>Panel del proveedor</h2>
     <label for="email">Correo</label>
     <input id="email" type="email" autocomplete="username">
     <label for="pass">Contraseña</label>
     <input id="pass" type="password" autocomplete="current-password">
-    <button id="loginBtn" class="primary">Entrar</button>
+    <button id="loginBtn" class="primary wide">Entrar</button>
     <div id="loginMsg" class="msg err"></div>
   </section>
 
-  <!-- Panel -->
   <section id="app" class="hidden">
-    <div class="top">
-      <div>
-        <h1>Mis televisiones</h1>
-        <div id="summary" class="meta"></div>
+    <nav class="tabs">
+      <button data-tab="kids" class="on">Hijos</button>
+      <button data-tab="vouchers">Vales <span id="pendBadge" class="badge hidden">0</span></button>
+      <button data-tab="tvs">Teles</button>
+    </nav>
+
+    <!-- HIJOS -->
+    <div id="tab-kids">
+      <div class="top"><div><h1>Mis clientes</h1><div class="meta">10 créditos = 3 días · 50 = 15 días · 100 = 1 mes</div></div>
+        <button id="addKidBtn" class="primary">+ Registrar hijo</button></div>
+      <div id="kidForm" class="card hidden">
+        <h2>Registrar hijo</h2>
+        <label for="kidName">Nombre</label><input id="kidName" placeholder="Juan">
+        <label for="kidPhone">WhatsApp (10 dígitos)</label><input id="kidPhone" type="tel" inputmode="numeric" placeholder="3312345678">
+        <button id="saveKid" class="primary wide">Registrar</button>
+        <button id="cancelKid" class="ghost wide" style="margin-top:8px">Cancelar</button>
+        <div id="kidMsg" class="msg"></div>
       </div>
-      <button id="addBtn" class="addbtn">+ Enlazar televisión</button>
+      <div id="kidsList"><div class="card empty">Cargando…</div></div>
     </div>
 
-    <div id="linkCard" class="card hidden">
-      <h2>Enlazar nueva televisión</h2>
-      <label for="code">Código que aparece en la tele</label>
-      <input id="code" class="code" maxlength="6" placeholder="ABC123" autocomplete="off">
-      <label for="devName">Nombre (por ejemplo, Tele de Juan)</label>
-      <input id="devName" placeholder="Tele de...">
-      <button id="claimBtn" class="primary">Enlazar</button>
-      <button id="cancelBtn" class="ghost full">Cancelar</button>
-      <div id="claimMsg" class="msg"></div>
+    <!-- VALES -->
+    <div id="tab-vouchers" class="hidden">
+      <div class="top"><div><h1>Vales por revisar</h1><div class="meta">Revisa la foto del vale y aprueba para recargar su tiempo.</div></div></div>
+      <div id="vouchersList"></div>
+      <h2 style="margin:22px 0 10px">Historial</h2>
+      <div id="historyList"></div>
     </div>
 
-    <div id="devices"><div class="card empty">Cargando…</div></div>
+    <!-- TELES -->
+    <div id="tab-tvs" class="hidden">
+      <div class="top"><div><h1>Televisiones</h1><div id="tvSummary" class="meta"></div></div>
+        <button id="addTvBtn" class="primary">+ Enlazar tele</button></div>
+      <div id="linkCard" class="card hidden">
+        <h2>Enlazar nueva televisión</h2>
+        <label for="code">Código que aparece en la tele</label>
+        <input id="code" class="code" maxlength="6" placeholder="ABC123" autocomplete="off">
+        <label for="devName">Nombre (por ejemplo, Tele de Juan)</label>
+        <input id="devName" placeholder="Tele de...">
+        <button id="claimBtn" class="primary wide">Enlazar</button>
+        <button id="cancelTv" class="ghost wide" style="margin-top:8px">Cancelar</button>
+        <div id="claimMsg" class="msg"></div>
+      </div>
+      <div id="tvList"></div>
+    </div>
   </section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  // ====== CONFIGURA AQUI (Supabase > Project Settings > API) ======
+  // ====== CONFIGURACION (Supabase > Project Settings > API Keys / Data API) ======
   const SUPABASE_URL = "https://TU-PROYECTO.supabase.co";
   const SUPABASE_ANON_KEY = "TU-ANON-KEY";
-  // ================================================================
+  // ==============================================================================
 
+  const PACKS = { 10: 3, 50: 15, 100: 30 };
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   const $ = (id) => document.getElementById(id);
   const fmt = new Intl.DateTimeFormat("es-MX", { weekday:"short", day:"numeric", month:"short", hour:"numeric", minute:"2-digit" });
+  const fmtDay = new Intl.DateTimeFormat("es-MX", { day:"numeric", month:"long", year:"numeric" });
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const kidUrl = (token) => new URL("hijo.html?t=" + token, location.href).href;
 
+  let kids = [], devices = [], tab = "kids";
   const urlCode = new URLSearchParams(location.search).get("code");
   if (urlCode) $("code").value = urlCode.toUpperCase();
 
-  function openLink(open) {
-    $("linkCard").classList.toggle("hidden", !open);
-    $("addBtn").classList.toggle("hidden", open);
-    $("claimMsg").textContent = "";
-    if (open) setTimeout(() => ($("code").value ? $("devName") : $("code")).focus(), 50);
+  function left(untilIso) {
+    if (!untilIso) return { ms: 0, text: "Sin saldo" };
+    const ms = new Date(untilIso).getTime() - Date.now();
+    if (ms <= 0) return { ms: 0, text: "Sin saldo" };
+    const d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), m = Math.floor(ms % 3600000 / 60000);
+    return { ms, text: d ? `${d} día${d > 1 ? "s" : ""} ${h} h` : h ? `${h} h ${m} min` : `${m} min` };
   }
-  $("addBtn").onclick = () => openLink(true);
-  $("cancelBtn").onclick = () => openLink(false);
 
-  function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-
+  // ------------------------------------------------------------- sesion y pestañas
   async function show() {
     const { data: { session } } = await sb.auth.getSession();
     $("login").classList.toggle("hidden", !!session);
     $("app").classList.toggle("hidden", !session);
     $("logout").classList.toggle("hidden", !session);
-    if (session) { loadDevices(); if (urlCode) openLink(true); }
+    if (session) { await loadAll(); if (urlCode) { setTab("tvs"); openTv(true); } }
   }
-
   $("loginBtn").onclick = async () => {
     $("loginMsg").textContent = "";
     const { error } = await sb.auth.signInWithPassword({ email: $("email").value.trim(), password: $("pass").value });
@@ -135,68 +171,197 @@
   };
   $("logout").onclick = async () => { await sb.auth.signOut(); show(); };
 
-  $("claimBtn").onclick = async () => {
-    const msg = $("claimMsg");
-    msg.className = "msg"; msg.textContent = "Enlazando…";
-    const { error } = await sb.rpc("nova_claim_device", { p_code: $("code").value.trim().toUpperCase(), p_name: $("devName").value.trim() });
-    if (error) { msg.className = "msg err"; msg.textContent = error.message; return; }
-    $("code").value = ""; $("devName").value = "";
-    history.replaceState(null, "", location.pathname);
-    openLink(false);
-    await loadDevices();
-    $("summary").textContent = "Listo, la tele se activa en unos segundos.";
-  };
+  function setTab(t) {
+    tab = t;
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+    ["kids", "vouchers", "tvs"].forEach(x => $("tab-" + x).classList.toggle("hidden", x !== t));
+  }
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
 
-  async function loadDevices() {
-    const { data, error } = await sb.from("nova_devices")
-      .select("id,name,model,suspended_until,last_seen,linked_at")
-      .order("linked_at", { ascending: true });
-    const box = $("devices");
-    if (error) { box.innerHTML = `<div class="card err">${esc(error.message)}</div>`; return; }
-    const now = Date.now();
-    const off = data.filter(d => d.suspended_until && new Date(d.suspended_until).getTime() > now).length;
-    $("summary").textContent = data.length
-      ? `${data.length} enlazada${data.length > 1 ? "s" : ""} · ${data.length - off} activa${data.length - off === 1 ? "" : "s"} · ${off} suspendida${off === 1 ? "" : "s"}`
-      : "";
-    if (!data.length) {
-      box.innerHTML = `<div class="card empty-cta"><p>Aún no tienes televisiones enlazadas.<br>Instala Nova TV Premium en la tele y aparecerá un código.</p><button class="primary" id="emptyAdd">+ Enlazar mi primera televisión</button></div>`;
-      $("emptyAdd").onclick = () => openLink(true);
-      return;
-    }
+  async function loadAll() { await Promise.all([loadKids(), loadDevices()]); await loadVouchers(); renderKids(); renderDevices(); }
 
-    box.innerHTML = data.map(d => {
-      const until = d.suspended_until ? new Date(d.suspended_until) : null;
-      const off = until && until.getTime() > now;
-      const seen = d.last_seen ? fmt.format(new Date(d.last_seen)) : "—";
+  // --------------------------------------------------------------------- HIJOS
+  async function loadKids() {
+    const { data, error } = await sb.from("nova_kids").select("id,name,phone,access_token,service_until,created_at").order("created_at");
+    kids = error ? [] : data;
+    if (error) $("kidsList").innerHTML = `<div class="card err">${esc(error.message)}</div>`;
+  }
+
+  function renderKids() {
+    const box = $("kidsList");
+    if (!kids.length) { box.innerHTML = `<div class="card empty">Aún no registras a ningún hijo.<br>Dale a "+ Registrar hijo".</div>`; return; }
+    box.innerHTML = kids.map(k => {
+      const l = left(k.service_until);
+      const pct = Math.min(100, l.ms / (30 * 86400000) * 100);
+      const tvs = devices.filter(d => d.kid_id === k.id).map(d => esc(d.name)).join(", ") || "ninguna";
       return `
-      <div class="card" data-id="${d.id}">
-        <div class="dev-head">
-          <span class="dev-name">${esc(d.name)}</span>
-          <span class="spacer"></span>
-          <span class="status ${off ? "off" : "on"}">${off ? "Suspendido" : "Activo"}</span>
-        </div>
-        <div class="meta">${off ? "Suspendido hasta " + fmt.format(until) + " · " : ""}Última conexión: ${seen}</div>
+      <div class="card" data-kid="${k.id}">
+        <div class="head"><span class="name">${esc(k.name)}</span><span class="spacer"></span>
+          <span class="status ${l.ms ? "on" : "off"}">${l.ms ? "Activo" : "Suspendido"}</span></div>
+        <div class="big">${l.text}</div>
+        <div class="bar"><div style="width:${pct}%;${l.ms < 2 * 86400000 ? "background:var(--gold)" : ""}"></div></div>
+        <div class="meta">${l.ms ? "Vence " + fmt.format(new Date(k.service_until)) + "<br>" : ""}Tele: ${tvs}<br>Tel: ${esc(k.phone || "—")} · Registrado el ${fmtDay.format(new Date(k.created_at))}</div>
+        <label>Recargar créditos (sin vale)</label>
         <div class="row">
-          <button class="warn" data-act="7">Suspender 1 semana</button>
-          <button class="warn" data-act="30">Suspender 1 mes</button>
-          <button class="warn" data-act="1">1 día</button>
+          <button class="gold" data-act="grant" data-c="10">10 · 3 días</button>
+          <button class="gold" data-act="grant" data-c="50">50 · 15 días</button>
+          <button class="gold" data-act="grant" data-c="100">100 · 1 mes</button>
         </div>
-        ${off ? `<div class="row"><button class="ok" data-act="0">Reactivar ahora</button></div>` : ""}
+        <div class="row">
+          <button class="wa" data-act="wa">Enviar acceso por WhatsApp</button>
+        </div>
         <div class="links">
-          <a href="#" data-act="rename">Cambiar nombre</a>
-          <a href="#" data-act="unlink">Desenlazar</a>
+          <a href="#" data-act="copy">Copiar su enlace</a>
+          <a href="#" data-act="edit">Editar</a>
+          ${l.ms ? `<a href="#" data-act="clear">Quitar tiempo (suspender ya)</a>` : ""}
+          <a href="#" data-act="del">Eliminar</a>
         </div>
       </div>`;
     }).join("");
   }
 
-  $("devices").addEventListener("click", async (e) => {
+  function openKid(open) { $("kidForm").classList.toggle("hidden", !open); $("addKidBtn").classList.toggle("hidden", open); $("kidMsg").textContent = ""; if (open) $("kidName").focus(); }
+  $("addKidBtn").onclick = () => openKid(true);
+  $("cancelKid").onclick = () => openKid(false);
+  $("saveKid").onclick = async () => {
+    const name = $("kidName").value.trim(), phone = $("kidPhone").value.replace(/\D/g, "");
+    if (!name) { $("kidMsg").className = "msg err"; $("kidMsg").textContent = "Escribe el nombre"; return; }
+    if (phone && phone.length !== 10) { $("kidMsg").className = "msg err"; $("kidMsg").textContent = "El teléfono debe tener 10 dígitos"; return; }
+    const { error } = await sb.from("nova_kids").insert({ name, phone: phone || null });
+    if (error) { $("kidMsg").className = "msg err"; $("kidMsg").textContent = error.message; return; }
+    $("kidName").value = ""; $("kidPhone").value = ""; openKid(false); await loadKids(); renderKids();
+  };
+
+  function waLink(k) {
+    const l = left(k.service_until);
+    const text = `Hola ${k.name} 👋\n\nBienvenido a *Nova TV Premium* 📺⭐\n\nAquí puedes ver tu saldo, cuánto tiempo te queda y enviar tus vales de créditos para recargar:\n${kidUrl(k.access_token)}\n\nTu saldo actual: *${l.text}*\n\n📲 Ábrelo y toca "Instalar app" para tenerlo en tu celular.\n\nNova TV Premium · Atención a clientes`;
+    const phone = k.phone ? "52" + k.phone : "";
+    return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+  }
+
+  $("kidsList").addEventListener("click", async (e) => {
+    const el = e.target.closest("[data-act]"); if (!el) return; e.preventDefault();
+    const k = kids.find(x => x.id === el.closest("[data-kid]").dataset.kid);
+    const act = el.dataset.act; let res;
+    if (act === "grant") {
+      const c = +el.dataset.c;
+      if (!confirm(`¿Recargar ${c} créditos (${PACKS[c]} días) a ${k.name}?`)) return;
+      res = await sb.rpc("nova_grant_credits", { p_kid: k.id, p_credits: c });
+    } else if (act === "wa") { window.open(waLink(k), "_blank"); return; }
+    else if (act === "copy") { await navigator.clipboard.writeText(kidUrl(k.access_token)); alert("Enlace copiado"); return; }
+    else if (act === "edit") {
+      const name = prompt("Nombre", k.name); if (name === null) return;
+      const phone = prompt("WhatsApp (10 dígitos)", k.phone || ""); if (phone === null) return;
+      res = await sb.from("nova_kids").update({ name: name.trim() || k.name, phone: phone.replace(/\D/g, "") || null }).eq("id", k.id);
+    } else if (act === "clear") {
+      if (!confirm(`¿Quitarle todo el tiempo a ${k.name}? Su tele se suspende en menos de un minuto.`)) return;
+      res = await sb.rpc("nova_clear_time", { p_kid: k.id });
+    } else if (act === "del") {
+      if (!confirm(`¿Eliminar a ${k.name}? Se borra su historial de vales y su enlace deja de funcionar.`)) return;
+      res = await sb.from("nova_kids").delete().eq("id", k.id);
+    }
+    if (res?.error) alert(res.error.message);
+    await loadAll();
+  });
+
+  // --------------------------------------------------------------------- VALES
+  async function loadVouchers() {
+    const { data, error } = await sb.from("nova_vouchers")
+      .select("id,kid_id,credits,status,source,note,days_added,created_at,reviewed_at")
+      .order("created_at", { ascending: false }).limit(60);
+    const list = error ? [] : data;
+    const kidName = (id) => esc(kids.find(k => k.id === id)?.name || "—");
+    const pend = list.filter(v => v.status === "pendiente");
+    $("pendBadge").textContent = pend.length; $("pendBadge").classList.toggle("hidden", !pend.length);
+
+    $("vouchersList").innerHTML = pend.length ? pend.map(v => `
+      <div class="card voucher" data-v="${v.id}">
+        <div class="head"><span class="name">${kidName(v.kid_id)}</span><span class="spacer"></span><span class="status wait">${v.credits} créditos</span></div>
+        <div class="meta">Solicita ${PACKS[v.credits]} días · enviado ${fmt.format(new Date(v.created_at))}</div>
+        <button class="ghost wide" data-act="photo">Ver foto del vale</button>
+        <div class="photo"></div>
+        <div class="row"><button class="ok" data-act="ok">Aprobar (+${PACKS[v.credits]} días)</button><button class="warn" data-act="no">Rechazar</button></div>
+      </div>`).join("") : `<div class="card empty">No hay vales pendientes 👌</div>`;
+
+    const done = list.filter(v => v.status !== "pendiente");
+    $("historyList").innerHTML = done.length ? done.map(v => `
+      <div class="card"><div class="head"><span>${kidName(v.kid_id)} · ${v.credits} créditos</span><span class="spacer"></span>
+        <span class="status ${v.status === "aprobado" ? "on" : "off"}">${v.status === "aprobado" ? (v.source === "admin" ? "Recarga" : "Aprobado") : "Rechazado"}</span></div>
+        <div class="meta">${v.days_added ? "+" + v.days_added + " días · " : ""}${fmt.format(new Date(v.reviewed_at || v.created_at))}${v.note ? " · " + esc(v.note) : ""}</div></div>`).join("")
+      : `<div class="card empty">Sin movimientos todavía.</div>`;
+  }
+
+  $("vouchersList").addEventListener("click", async (e) => {
     const el = e.target.closest("[data-act]"); if (!el) return;
-    e.preventDefault();
+    const card = el.closest("[data-v]"); const id = card.dataset.v;
+    if (el.dataset.act === "photo") {
+      el.textContent = "Cargando…";
+      const { data } = await sb.from("nova_vouchers").select("photo").eq("id", id).single();
+      card.querySelector(".photo").innerHTML = data?.photo ? `<img src="${esc(data.photo)}" alt="Vale">` : "";
+      el.remove(); return;
+    }
+    const approve = el.dataset.act === "ok";
+    let note = null;
+    if (!approve) { note = prompt("Motivo del rechazo (lo verá tu hijo)", "El vale no es válido"); if (note === null) return; }
+    el.disabled = true;
+    const { error } = await sb.rpc("nova_review_voucher", { p_voucher: id, p_approve: approve, p_note: note });
+    if (error) alert(error.message);
+    await loadAll();
+  });
+
+  // --------------------------------------------------------------------- TELES
+  async function loadDevices() {
+    const { data, error } = await sb.from("nova_devices")
+      .select("id,name,model,kid_id,suspended_until,last_seen,linked_at").order("linked_at");
+    devices = error ? [] : data;
+    if (error) $("tvList").innerHTML = `<div class="card err">${esc(error.message)}</div>`;
+  }
+
+  function renderDevices() {
+    const box = $("tvList");
+    $("tvSummary").textContent = devices.length ? `${devices.length} enlazada${devices.length > 1 ? "s" : ""}` : "";
+    if (!devices.length) { box.innerHTML = `<div class="card empty">Aún no hay televisiones enlazadas.<br>Instala Nova TV Premium en la tele y aparecerá un código.</div>`; return; }
+    const now = Date.now();
+    box.innerHTML = devices.map(d => {
+      const kid = kids.find(k => k.id === d.kid_id);
+      const manual = d.suspended_until && new Date(d.suspended_until).getTime() > now;
+      const credit = kid ? left(kid.service_until).ms > 0 : true;
+      const on = !manual && credit;
+      const why = manual ? "Castigo hasta " + fmt.format(new Date(d.suspended_until)) : !credit ? "Sin saldo de créditos" : kid ? "Saldo: " + left(kid.service_until).text : "Sin hijo asignado (sin límite de tiempo)";
+      return `
+      <div class="card" data-id="${d.id}">
+        <div class="head"><span class="name">${esc(d.name)}</span><span class="spacer"></span>
+          <span class="status ${on ? "on" : "off"}">${on ? "Activo" : "Suspendido"}</span></div>
+        <div class="meta">${why}<br>Última conexión: ${d.last_seen ? fmt.format(new Date(d.last_seen)) : "—"}</div>
+        <label>Cliente (hijo)</label>
+        <select data-act="assign">
+          <option value="">— Sin asignar —</option>
+          ${kids.map(k => `<option value="${k.id}" ${k.id === d.kid_id ? "selected" : ""}>${esc(k.name)}</option>`).join("")}
+        </select>
+        <label>Castigo (suspende aunque tenga saldo)</label>
+        <div class="row">
+          <button class="warn" data-act="7">1 semana</button>
+          <button class="warn" data-act="30">1 mes</button>
+          <button class="warn" data-act="1">1 día</button>
+        </div>
+        ${manual ? `<div class="row"><button class="ok" data-act="0">Quitar castigo</button></div>` : ""}
+        <div class="links"><a href="#" data-act="rename">Cambiar nombre</a><a href="#" data-act="unlink">Desenlazar</a></div>
+      </div>`;
+    }).join("");
+  }
+
+  $("tvList").addEventListener("change", async (e) => {
+    if (e.target.dataset.act !== "assign") return;
+    const id = e.target.closest("[data-id]").dataset.id;
+    const { error } = await sb.rpc("nova_assign_device", { p_device: id, p_kid: e.target.value || null });
+    if (error) alert(error.message);
+    await loadAll();
+  });
+
+  $("tvList").addEventListener("click", async (e) => {
+    const el = e.target.closest("[data-act]"); if (!el || el.tagName === "SELECT") return; e.preventDefault();
     const card = el.closest("[data-id]"); const id = card.dataset.id;
-    const name = card.querySelector(".dev-name").textContent;
-    const act = el.dataset.act;
-    let res;
+    const name = card.querySelector(".name").textContent; const act = el.dataset.act; let res;
     if (act === "rename") {
       const n = prompt("Nuevo nombre", name); if (!n) return;
       res = await sb.rpc("nova_rename_device", { p_device: id, p_name: n });
@@ -205,16 +370,28 @@
       res = await sb.rpc("nova_unlink_device", { p_device: id });
     } else {
       const days = parseInt(act, 10);
-      const label = days === 0 ? "reactivar" : `suspender ${days === 7 ? "1 semana" : days === 30 ? "1 mes" : days + " día(s)"}`;
-      if (!confirm(`¿${label[0].toUpperCase() + label.slice(1)} "${name}"?`)) return;
+      if (!confirm(days ? `¿Castigar "${name}" ${days === 7 ? "1 semana" : days === 30 ? "1 mes" : "1 día"}?` : `¿Quitar el castigo a "${name}"?`)) return;
       el.disabled = true;
       res = await sb.rpc("nova_set_suspension", { p_device: id, p_days: days });
     }
     if (res.error) alert(res.error.message);
-    loadDevices();
+    await loadAll();
   });
 
-  sb.auth.onAuthStateChange(() => show());
+  function openTv(open) { $("linkCard").classList.toggle("hidden", !open); $("addTvBtn").classList.toggle("hidden", open); $("claimMsg").textContent = ""; if (open) setTimeout(() => ($("code").value ? $("devName") : $("code")).focus(), 50); }
+  $("addTvBtn").onclick = () => openTv(true);
+  $("cancelTv").onclick = () => openTv(false);
+  $("claimBtn").onclick = async () => {
+    const msg = $("claimMsg"); msg.className = "msg"; msg.textContent = "Enlazando…";
+    const { error } = await sb.rpc("nova_claim_device", { p_code: $("code").value.trim().toUpperCase(), p_name: $("devName").value.trim() });
+    if (error) { msg.className = "msg err"; msg.textContent = error.message; return; }
+    $("code").value = ""; $("devName").value = ""; history.replaceState(null, "", location.pathname);
+    openTv(false); await loadAll();
+    $("tvSummary").textContent = "Listo. Ahora asígnale el hijo para que use su saldo.";
+  };
+
+  setInterval(() => { if (!$("app").classList.contains("hidden") && tab === "kids") renderKids(); }, 60000);
+  sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") show(); });
   show();
 </script>
 </body>
