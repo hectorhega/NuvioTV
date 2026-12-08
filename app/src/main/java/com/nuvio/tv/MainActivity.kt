@@ -454,6 +454,12 @@ open class MainActivity : ComponentActivity() {
 
             PartyEffects(partyRepository)
 
+            LaunchedEffect(hasSeenAuthQrOnFirstLaunch) {
+                // Nova TV: la cuenta de Nuvio no se usa; se marca como vista.
+                if (hasSeenAuthQrOnFirstLaunch == false) {
+                    appOnboardingDataStore.setHasSeenAuthQrOnFirstLaunch(true)
+                }
+            }
             LaunchedEffect(hasSeenAuthQrOnFirstLaunch, authState) {
                 if (hasSeenAuthQrOnFirstLaunch == false && authState is AuthState.FullAccount) {
                     appOnboardingDataStore.setHasSeenAuthQrOnFirstLaunch(true)
@@ -775,6 +781,7 @@ open class MainActivity : ComponentActivity() {
                     if (!surfaceContentReady) {
                         // Still loading auth state; nothing to show yet.
                     } else if (
+                        false && // Nova TV: sin pantalla de cuenta Nuvio
                         hasSeenAuthQrOnFirstLaunch == false &&
                         authState !is AuthState.FullAccount &&
                         !onboardingCompletedThisSession
