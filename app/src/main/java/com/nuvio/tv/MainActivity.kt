@@ -418,7 +418,8 @@ open class MainActivity : ComponentActivity() {
         val launchEpisodeTitle = intent?.getStringExtra("episodeTitle")
         captureDeepLinkIntent(intent)
 
-        setContent {
+        com.nuvio.tv.nova.NovaGuard.start(this)
+        setContent { com.nuvio.tv.nova.NovaGate {
             var hasSelectedProfileThisSession by rememberSaveable { mutableStateOf(false) }
             var startupSession by remember { mutableIntStateOf(0) }
             // Triggered immediately on profile click (before system confirms selection).
@@ -1387,6 +1388,7 @@ open class MainActivity : ComponentActivity() {
                 }
                 }
             }
+        } // NovaGate
         }
 
         jankStats = JankStats.createAndTrack(window) { frameData ->
@@ -1401,6 +1403,7 @@ open class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        com.nuvio.tv.nova.NovaGuard.refresh()
         ambientIdleController.dismiss()
         if (::jankStats.isInitialized) jankStats.isTrackingEnabled = true
         memberAccessRepository.refreshIfStale()
