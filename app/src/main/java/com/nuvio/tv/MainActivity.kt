@@ -861,7 +861,21 @@ open class MainActivity : ComponentActivity() {
                     } else {
 
                     val layoutChosen = mainUiPrefs.hasChosenLayout
-                    val prefsLoading = layoutChosen == null || !mainUiPrefs.experienceModeLoaded || installedAddons == null
+                    // Nova TV: sin pantallas de configuracion inicial (modo Avanzado y diseno Moderno por defecto)
+                    val novaNeedsDefaults = mainUiPrefs.experienceModeLoaded && layoutChosen != null &&
+                        (mainUiPrefs.experienceMode == null || layoutChosen == false)
+                    LaunchedEffect(novaNeedsDefaults) {
+                        if (novaNeedsDefaults) {
+                            if (mainUiPrefs.experienceMode == null) {
+                                experienceModeDataStore.setMode(ExperienceMode.ADVANCED)
+                            }
+                            if (layoutChosen == false) {
+                                layoutPreferenceDataStore.setLayout(com.nuvio.tv.domain.model.HomeLayout.MODERN)
+                            }
+                        }
+                    }
+                    val prefsLoading = layoutChosen == null || !mainUiPrefs.experienceModeLoaded || installedAddons == null ||
+                        novaNeedsDefaults
                     if (!prefsLoading) {
                     val effectiveExperienceMode = mainUiPrefs.experienceMode
                         ?: if (layoutChosen) ExperienceMode.ADVANCED else null
