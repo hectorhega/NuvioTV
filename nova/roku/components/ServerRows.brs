@@ -1,4 +1,6 @@
 function Srv_HomeRows(limit as integer, kindFilter = "" as string) as object
+    ' Nova TV Premium: sin filas de estrenos de plataformas (no tienen fuentes legales).
+    return []
     rows = []
     ' Inicio solo usa carriles de plataformas: no se cargan bibliotecas de servidor.
     srvList = Srv_List()

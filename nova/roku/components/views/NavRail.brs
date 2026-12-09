@@ -47,13 +47,9 @@ end sub
 sub Nav_Build()
     m.entries.removeChildrenIndex(m.entries.getChildCount(), 0)
     m.defs = [{ id: "profile", label: L("Perfil"), icon: "", y: 56, my: 52 }]
-    items = [{ id: "home", label: L("Inicio"), icon: "pkg:/images/ic_home.png" }, { id: "mood", label: L("Modo escena"), icon: "pkg:/images/ic_star.png" }, { id: "search", label: L("Buscar"), icon: "pkg:/images/ic_search.png" }]
-    if m.top.discover then items.Push({ id: "discover", label: L("Descubrir"), icon: "pkg:/images/ic_discover.png" })
-    items.Push({ id: "movies", label: L("Películas"), icon: "pkg:/images/ic_play_m.png" })
-    items.Push({ id: "series", label: L("Series"), icon: "pkg:/images/ic_episodes.png" })
+    ' Nova TV Premium: solo lo que se puede reproducir legalmente.
+    items = [{ id: "home", label: L("Inicio"), icon: "pkg:/images/ic_home.png" }]
     items.Push({ id: "iptv", label: L("TV en vivo"), icon: "pkg:/images/ic_tv.png" })
-    items.Push({ id: "sports", label: L("Deportes"), icon: "pkg:/images/ic_sports.png" })
-    items.Push({ id: "collection", label: L("Colección"), icon: "pkg:/images/ic_library.png" })
     items.Push({ id: "settings", label: L("Ajustes"), icon: "pkg:/images/ic_settings.png" })
     ' Con muchos botones se compacta el espaciado para que todos quepan en pantalla.
     y = 290

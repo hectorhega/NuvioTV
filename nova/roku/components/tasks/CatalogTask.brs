@@ -17,12 +17,12 @@ sub execute()
     if m.top.kindFilter = "" or m.top.kindFilter = "movie" or m.top.kindFilter = "series"
         railLimit = 30
     end if
-    m.cachePath = "cachefs:/home_" + St_ActiveProfile().id + ".json"
-    if m.top.kindFilter <> "" then m.cachePath = "cachefs:/home_" + St_ActiveProfile().id + "_" + m.top.kindFilter + ".json"
+    m.cachePath = "cachefs:/novahome_" + St_ActiveProfile().id + ".json"
+    if m.top.kindFilter <> "" then m.cachePath = "cachefs:/novahome_" + St_ActiveProfile().id + "_" + m.top.kindFilter + ".json"
     ' Catálogos y portadas de addons son compartidos: usar una copia común
     ' como respaldo permite mostrar contenido al cambiar a otro perfil.
-    m.cacheSharedPath = "cachefs:/home_shared.json"
-    if m.top.kindFilter <> "" then m.cacheSharedPath = "cachefs:/home_shared_" + m.top.kindFilter + ".json"
+    m.cacheSharedPath = "cachefs:/novahome_shared.json"
+    if m.top.kindFilter <> "" then m.cacheSharedPath = "cachefs:/novahome_shared_" + m.top.kindFilter + ".json"
     cache = Home_ReadCache(addons)
     cachedManifests = {}
     if cache <> invalid
