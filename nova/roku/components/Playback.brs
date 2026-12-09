@@ -1,4 +1,9 @@
 sub openDetails(item as object)
+    ' Nova TV Premium: sin fuentes de peliculas; cualquier ficha manda a TV en vivo.
+    if St_Addons().Count() = 0
+        TvLive_Open()
+        return
+    end if
     Poster_Stop()
     m.autoCount = 0
     hideExpanded()
@@ -959,6 +964,10 @@ sub tryAutoPick(final as boolean)
 end sub
 
 sub openStreams()
+    if St_Addons().Count() = 0
+        TvLive_Open()
+        return
+    end if
     m.ctx.nextAuto = false
     if Bool_Of(m.ctx.refreshing, false) and m.streamsOpen
         m.streamsScreen.note = ""

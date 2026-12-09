@@ -2234,6 +2234,7 @@ sub Ambient_Poke()
 end sub
 
 function Ambient_Allowed() as boolean
+    return false ' Nova TV Premium: sin protector de pantalla de estrenos
     if not Bool_Of(St_Pref("ambientOn"), false) then return false
     if not Bool_Of(m.homeLoaded, false) or m.busy or Bool_Of(m.immersiveOn, false) then return false
     if m.top.dialog <> invalid or overlayOpen() then return false
