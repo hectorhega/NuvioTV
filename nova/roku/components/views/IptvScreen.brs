@@ -208,7 +208,7 @@ sub onActive()
         ' Auto-cargar México Canal Premium si no hay ninguna activa.
         ' Es archivo local del paquete, carga al instante.
         if m.currentListId = "" and m.playlists <> invalid and m.playlists.Count() > 0
-            startIdx = Lv_PlaylistIndexById("lst-1-mexico-premium")
+            startIdx = Lv_PlaylistIndexById("nova-1-mexico-v2")
             if startIdx < 0 then startIdx = 0
             m.listCursor = startIdx
             Lv_LoadPlaylist(m.playlists[startIdx])
@@ -1171,7 +1171,6 @@ end sub
 function Lv_BundledLists() as object
     ' Nova TV Premium: solo canales gratuitos y legales (Pluto TV, Tubi, Xumo, Vizio y TV abierta oficial).
     return [
-        { id: "nova-0-mis-canales", name: "Mis canales", url: "pkg:/lists/0_mis_canales.m3u" },
         { id: "nova-1-mexico-v2", name: "México", url: "pkg:/lists/1_mexico_premium.m3u" },
         { id: "nova-7-pluto-tv", name: "Pluto TV", url: "pkg:/lists/7_pluto_tv.m3u" },
         { id: "nova-4-caricaturas", name: "Caricaturas", url: "pkg:/lists/4_caricaturas.m3u" },
@@ -1183,7 +1182,8 @@ function Lv_BundledLists() as object
         { id: "nova-9-espana", name: "España", url: "pkg:/lists/9_espana.m3u" },
         { id: "nova-10-noticias", name: "Noticias", url: "pkg:/lists/10_noticias.m3u" },
         { id: "nova-11-peliculas-ingles", name: "Películas gratis (inglés)", url: "pkg:/lists/11_peliculas_gratis_ingles.m3u" },
-        { id: "nova-12-en-ingles", name: "TV en inglés", url: "pkg:/lists/12_en_ingles.m3u" }
+        { id: "nova-12-en-ingles", name: "TV en inglés", url: "pkg:/lists/12_en_ingles.m3u" },
+        { id: "nova-0-mis-canales", name: "Mis canales", url: "pkg:/lists/0_mis_canales.m3u" }
     ]
 end function
 
