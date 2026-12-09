@@ -1172,13 +1172,18 @@ function Lv_BundledLists() as object
     ' Nova TV Premium: solo canales gratuitos y legales (Pluto TV, Tubi, Xumo, Vizio y TV abierta oficial).
     return [
         { id: "nova-0-mis-canales", name: "Mis canales", url: "pkg:/lists/0_mis_canales.m3u" },
-        { id: "nova-1-mexico", name: "México", url: "pkg:/lists/1_mexico_premium.m3u" },
+        { id: "nova-1-mexico-v2", name: "México", url: "pkg:/lists/1_mexico_premium.m3u" },
         { id: "nova-7-pluto-tv", name: "Pluto TV", url: "pkg:/lists/7_pluto_tv.m3u" },
         { id: "nova-4-caricaturas", name: "Caricaturas", url: "pkg:/lists/4_caricaturas.m3u" },
         { id: "nova-3-peliculas-series", name: "Películas y Series", url: "pkg:/lists/3_peliculas_series.m3u" },
         { id: "nova-2-deportes", name: "Deportes", url: "pkg:/lists/2_deportes.m3u" },
         { id: "nova-5-musica", name: "Música", url: "pkg:/lists/5_musica.m3u" },
-        { id: "nova-6-cocina-hogar", name: "Cocina y Hogar", url: "pkg:/lists/6_cocina_hogar.m3u" }
+        { id: "nova-6-cocina-hogar", name: "Cocina y Hogar", url: "pkg:/lists/6_cocina_hogar.m3u" },
+        { id: "nova-8-latinoamerica", name: "Latinoamérica", url: "pkg:/lists/8_latinoamerica.m3u" },
+        { id: "nova-9-espana", name: "España", url: "pkg:/lists/9_espana.m3u" },
+        { id: "nova-10-noticias", name: "Noticias", url: "pkg:/lists/10_noticias.m3u" },
+        { id: "nova-11-peliculas-ingles", name: "Películas gratis (inglés)", url: "pkg:/lists/11_peliculas_gratis_ingles.m3u" },
+        { id: "nova-12-en-ingles", name: "TV en inglés", url: "pkg:/lists/12_en_ingles.m3u" }
     ]
 end function
 

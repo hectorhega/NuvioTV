@@ -1,0 +1,84 @@
+{
+ "id": "com.novatv.premium.tv",
+ "version": "1.0.0",
+ "name": "Nova TV en vivo",
+ "description": "Canales gratuitos y legales en vivo para Nova TV Premium",
+ "logo": "https://novatv-premium.netlify.app/icon-512.png",
+ "resources": [
+  "catalog",
+  "meta",
+  "stream"
+ ],
+ "types": [
+  "tv"
+ ],
+ "idPrefixes": [
+  "novatv_"
+ ],
+ "catalogs": [
+  {
+   "type": "tv",
+   "id": "nova_mexico",
+   "name": "México"
+  },
+  {
+   "type": "tv",
+   "id": "nova_pluto",
+   "name": "Pluto TV"
+  },
+  {
+   "type": "tv",
+   "id": "nova_caricaturas",
+   "name": "Caricaturas"
+  },
+  {
+   "type": "tv",
+   "id": "nova_peliculas",
+   "name": "Películas y Series"
+  },
+  {
+   "type": "tv",
+   "id": "nova_deportes",
+   "name": "Deportes"
+  },
+  {
+   "type": "tv",
+   "id": "nova_noticias",
+   "name": "Noticias"
+  },
+  {
+   "type": "tv",
+   "id": "nova_latam",
+   "name": "Latinoamérica"
+  },
+  {
+   "type": "tv",
+   "id": "nova_espana",
+   "name": "España"
+  },
+  {
+   "type": "tv",
+   "id": "nova_musica",
+   "name": "Música"
+  },
+  {
+   "type": "tv",
+   "id": "nova_hogar",
+   "name": "Cocina y Hogar"
+  },
+  {
+   "type": "tv",
+   "id": "nova_movies_en",
+   "name": "Películas gratis (inglés)"
+  },
+  {
+   "type": "tv",
+   "id": "nova_tv_en",
+   "name": "TV en inglés"
+  }
+ ],
+ "behaviorHints": {
+  "configurable": false,
+  "adult": false
+ }
+}
