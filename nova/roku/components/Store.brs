@@ -289,11 +289,8 @@ function St_AddonsKey() as string
 end function
 
 function St_DefaultAddons() as object
-    ' Nova TV Premium: solo catalogos informativos. Las fuentes de video las agrega el titular.
-    return [
-        "https://catalog.nuvio.tv/%7B%22language%22%3A%22es-MX%22%2C%22region%22%3A%22MX%22%7D",
-        "https://v3-cinemeta.strem.io",
-    ]
+    ' Nova TV Premium: sin catalogos de estrenos (no tienen fuentes legales). La app abre en TV en vivo.
+    return []
 end function
 
 ' Fuentes que traia la version original y que Nova TV no permite (pirateria / retransmisiones).
@@ -317,8 +314,15 @@ function St_Addons() as object
             changed = true
         end if
     end for
-    if not Bool_Of(St_Get("novaAddonsV1", false), false)
-        St_Set("novaAddonsV1", true)
+    if not Bool_Of(St_Get("novaAddonsV2", false), false)
+        ' Una sola vez: quitar los catalogos de estrenos que venian de fabrica.
+        St_Set("novaAddonsV2", true)
+        kept = []
+        for each u in clean
+            low = LCase(u)
+            if Instr(1, low, "cinemeta") = 0 and Instr(1, low, "catalog.nuvio.tv") = 0 then kept.Push(u)
+        end for
+        clean = kept
         changed = true
     end if
     if changed then St_Set(St_AddonsKey(), clean)

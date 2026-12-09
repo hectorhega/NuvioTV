@@ -679,6 +679,8 @@ sub Profile_Enter(pid as string)
         focusCurrent()
         Rat_Show(3)
     end if
+    ' Nova TV Premium: sin catalogos, la app abre directo en TV en vivo.
+    if St_Addons().Count() = 0 then TvLive_Open()
 end sub
 
 sub loadHome()
@@ -953,9 +955,8 @@ end sub
 sub showEmptyState(addonCount as integer, failed as integer)
     url = Net_ServerUrl()
     if addonCount = 0
-        m.emptyTitle.text = L("Aún no tienes addons")
-        body = L("Conecta tu celular al mismo wifi que el Roku, abre el navegador y entra a:") + chr(10) + url + chr(10) + chr(10)
-        body = body + L("Desde ahí puedes agregar addons, importar colecciones y configurar todo.")
+        m.emptyTitle.text = "Bienvenido a Nova TV Premium"
+        body = "Entra a TV en vivo desde el menú para ver todos tus canales: México, Pluto TV, caricaturas, películas, deportes y más."
     else if failed >= addonCount
         m.emptyTitle.text = L("No se pudo conectar con tus addons")
         body = L("Ninguno de tus ") + addonCount.ToStr() + L(" addons respondió. Revisa que el Roku tenga internet y que las direcciones sean correctas.") + chr(10) + chr(10)
